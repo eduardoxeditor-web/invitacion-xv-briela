@@ -186,87 +186,64 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. GENTLE CELESTIAL MUSIC-BOX / HARP AUDIO (WEB AUDIO API)
+     3. BACKGROUND ORCHESTRAL MUSIC (MEDIUM VOLUME WITH SMOOTH FADE-IN)
      ------------------------------------------------------------------------ */
-  let audioCtx = null;
-  let musicPlaying = false;
-  let musicInterval = null;
+  const bgMusic = document.getElementById("bg-music");
   const btnAudio = document.getElementById("btn-audio");
+  const TARGET_MUSIC_VOLUME = 0.45; // Medium volume (45%)
+  let musicPlaying = false;
+  let fadeTimer = null;
 
-  function getAudioContext() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    return audioCtx;
+  function fadeMusicTo(targetVol, durationMs = 1200, onDone = null) {
+    if (!bgMusic) return;
+    if (fadeTimer) clearInterval(fadeTimer);
+
+    const startVol = bgMusic.volume;
+    const steps = 24;
+    const stepTime = Math.max(20, Math.round(durationMs / steps));
+    let currentStep = 0;
+
+    fadeTimer = window.setInterval(() => {
+      currentStep++;
+      const progress = Math.min(1, currentStep / steps);
+      bgMusic.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * progress));
+      if (progress >= 1) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+        if (onDone) onDone();
+      }
+    }, stepTime);
   }
-
-  function playChimeNote(freq, delay = 0, duration = 2.2, volume = 0.055) {
-    const ac = getAudioContext();
-    if (!ac) return;
-    const now = ac.currentTime + delay;
-
-    const osc = ac.createOscillator();
-    const oscHarm = ac.createOscillator();
-    const gain = ac.createGain();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now);
-    oscHarm.type = "triangle";
-    oscHarm.frequency.setValueAtTime(freq * 2, now);
-
-    const harmGain = ac.createGain();
-    harmGain.gain.setValueAtTime(0.18, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.04);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-    osc.connect(gain);
-    oscHarm.connect(harmGain);
-    harmGain.connect(gain);
-    gain.connect(ac.destination);
-
-    osc.start(now);
-    oscHarm.start(now);
-    osc.stop(now + duration + 0.05);
-    oscHarm.stop(now + duration + 0.05);
-  }
-
-  function playEnvelopeSparkleChime() {
-    // Dreamy rising Dmaj9 celestial harp arpeggio
-    const notes = [587.33, 739.99, 880.0, 1108.73, 1318.51, 1479.98];
-    notes.forEach((f, idx) => playChimeNote(f, idx * 0.09, 2.1, 0.05));
-  }
-
-  const lullabySequence = [
-    587.33, 880.0, 739.99, 1108.73, 987.77, 739.99, 659.25, 880.0,
-    587.33, 739.99, 987.77, 1174.66, 1108.73, 880.0, 739.99, 659.25
-  ];
-  let noteIdx = 0;
 
   function startCelestialMusic() {
-    if (musicPlaying) return;
-    musicPlaying = true;
-    btnAudio.classList.add("playing");
-    getAudioContext();
-    musicInterval = window.setInterval(() => {
-      if (!musicPlaying) return;
-      playChimeNote(lullabySequence[noteIdx % lullabySequence.length], 0, 2.4, 0.035);
-      noteIdx++;
-    }, 950);
+    if (!bgMusic) return;
+    bgMusic.volume = 0;
+    const playPromise = bgMusic.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          musicPlaying = true;
+          btnAudio.classList.add("playing");
+          fadeMusicTo(TARGET_MUSIC_VOLUME, 1400);
+        })
+        .catch(() => {
+          musicPlaying = false;
+          btnAudio.classList.remove("playing");
+        });
+    } else {
+      musicPlaying = true;
+      btnAudio.classList.add("playing");
+      fadeMusicTo(TARGET_MUSIC_VOLUME, 1400);
+    }
   }
 
   function stopCelestialMusic() {
+    if (!bgMusic) return;
     musicPlaying = false;
     btnAudio.classList.remove("playing");
-    if (musicInterval) {
-      clearInterval(musicInterval);
-      musicInterval = null;
-    }
+    fadeMusicTo(0, 450, () => {
+      bgMusic.pause();
+    });
   }
 
   btnAudio.addEventListener("click", () => {
@@ -299,12 +276,8 @@
     const rect = envelope.getBoundingClientRect();
     spawnStardustBurst(rect.left + rect.width / 2, rect.top + rect.height * 0.55, 78);
 
-    // 2. Soft opening celestial chime
-    try {
-      playEnvelopeSparkleChime();
-    } catch (_) {
-      // Ignore if audio context unavailable
-    }
+    // 2. Start background song smoothly at medium volume (45%) right as the envelope opens
+    startCelestialMusic();
 
     // 3. Trigger CSS opening sequence (brooch unclasps -> ribbons untie -> flap opens -> card rises)
     envelope.classList.add("opening");
