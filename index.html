@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años — Briela | Noche Celestial</title>
+  <meta name="description" content="Te invito a celebrar Mis XV Años — Briela. Sábado 02 de Enero de 2027, 7:00 PM. Temática Noche Celestial." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="cover-active">
+  <!-- =========================================================
+       SVG FILTERS & DEFINITIONS (Hair Watercolor Breeze + Gradients)
+       ========================================================= -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <!-- Subtle 2D watercolor hair breeze displacement filter -->
+      <filter id="hair-breeze-filter" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence id="hair-turbulence" type="fractalNoise" baseFrequency="0.014 0.032" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap id="hair-displacement" in="SourceGraphic" in2="noise" scale="5.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+
+      <!-- Champagne Gold Metallic Gradient -->
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff4c8" />
+        <stop offset="30%" stop-color="#e5c16c" />
+        <stop offset="55%" stop-color="#fff1b8" />
+        <stop offset="80%" stop-color="#c99a3e" />
+        <stop offset="100%" stop-color="#f7de95" />
+      </linearGradient>
+
+      <!-- Sapphire Crystal Wing Gradient -->
+      <linearGradient id="sapphire-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#87c5ff" />
+        <stop offset="35%" stop-color="#2962d6" />
+        <stop offset="70%" stop-color="#102b7a" />
+        <stop offset="100%" stop-color="#091642" />
+      </linearGradient>
+
+      <!-- Golden Butterfly Wing Gradient -->
+      <linearGradient id="golden-wing" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff6d1" />
+        <stop offset="40%" stop-color="#ecc86d" />
+        <stop offset="75%" stop-color="#b8842a" />
+        <stop offset="100%" stop-color="#7c5212" />
+      </linearGradient>
+
+      <!-- Soft Glow Filter -->
+      <filter id="soft-gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="2.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ambient Starfield & Celestial Stardust Canvas -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Subtle Nebula & Moonlight Glow Layers -->
+  <div class="celestial-nebula" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       TRAVELING CELESTIAL BUTTERFLY (Inside Invitation Scroll)
+       Flutters across sections 1-2 and rests above Briela's photo in Section 3
+       ========================================================= -->
+  <div id="scroll-butterfly" class="scroll-butterfly" aria-hidden="true">
+    <div class="butterfly-body-wrap">
+      <svg class="butterfly-svg" viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left Wing -->
+        <g class="bf-wing bf-wing-left">
+          <path d="M58 48 C44 16, 10 8, 6 30 C3 46, 22 54, 48 52 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="2" />
+          <path d="M56 54 C36 54, 14 66, 20 82 C25 94, 48 84, 56 62 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="1.8" />
+          <!-- Gold filigree veins & stardust dots -->
+          <path d="M54 46 C40 30, 24 24, 16 32" fill="none" stroke="#ffe9a6" stroke-width="1" opacity="0.85" />
+          <path d="M50 58 C38 66, 30 74, 26 78" fill="none" stroke="#ffe9a6" stroke-width="0.9" opacity="0.75" />
+          <circle cx="23" cy="29" r="2.2" fill="#fff6d6" />
+          <circle cx="34" cy="36" r="1.4" fill="#a8d8ff" />
+          <circle cx="29" cy="72" r="1.8" fill="#fff3c2" />
+          <circle cx="40" cy="45" r="1.2" fill="#ffffff" />
+        </g>
+        <!-- Right Wing -->
+        <g class="bf-wing bf-wing-right">
+          <path d="M62 48 C76 16, 110 8, 114 30 C117 46, 98 54, 72 52 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="2" />
+          <path d="M64 54 C84 54, 106 66, 100 82 C95 94, 72 84, 64 62 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="1.8" />
+          <path d="M66 46 C80 30, 96 24, 104 32" fill="none" stroke="#ffe9a6" stroke-width="1" opacity="0.85" />
+          <path d="M70 58 C82 66, 90 74, 94 78" fill="none" stroke="#ffe9a6" stroke-width="0.9" opacity="0.75" />
+          <circle cx="97" cy="29" r="2.2" fill="#fff6d6" />
+          <circle cx="86" cy="36" r="1.4" fill="#a8d8ff" />
+          <circle cx="91" cy="72" r="1.8" fill="#fff3c2" />
+          <circle cx="80" cy="45" r="1.2" fill="#ffffff" />
+        </g>
+        <!-- Body & Antennae -->
+        <ellipse cx="60" cy="54" rx="2.6" ry="14" fill="url(#gold-foil)" />
+        <circle cx="60" cy="39" r="3" fill="#ffe9a6" />
+        <path d="M58 37 C54 27, 48 23, 45 25" fill="none" stroke="#f7de95" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M62 37 C66 27, 72 23, 75 25" fill="none" stroke="#f7de95" stroke-width="1.1" stroke-linecap="round" />
+        <circle cx="45" cy="25" r="1.3" fill="#fff4c8" />
+        <circle cx="75" cy="25" r="1.3" fill="#fff4c8" />
+      </svg>
+      <div class="butterfly-aura"></div>
+    </div>
+  </div>
+
+  <!-- Floating Controls (Visible once inside invitation) -->
+  <div id="floating-controls" class="floating-controls" aria-hidden="true">
+    <button id="btn-audio" class="control-pill" type="button" title="Música Celestial" aria-label="Activar o silenciar melodía celestial">
+      <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+    <button id="btn-back-cover" class="control-pill" type="button" title="Volver al sobre" aria-label="Volver a la portada del sobre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M22 6l-10 7L2 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: OPENING COVER (PORTADA CON SOBRE 2D-3D)
+       ========================================================= -->
+  <section id="cover-screen" class="cover-screen" aria-label="Portada de Invitación Mis XV Años Briela">
+    <!-- Top Watercolor Floral & Celestial Castle Arch -->
+    <div class="cover-arch-wrap" aria-hidden="true">
+      <img src="assets/celestial-arch.png" alt="" class="cover-arch-img" />
+      <!-- Ambient Floating Gold Butterfly in Upper Right (like reference) -->
+      <svg class="cover-top-butterfly" viewBox="0 0 120 100" aria-hidden="true">
+        <g class="bf-wing bf-wing-left">
+          <path d="M58 48 C44 16, 10 8, 6 30 C3 46, 22 54, 48 52 Z" fill="url(#golden-wing)" stroke="#fff4c8" stroke-width="1.5" />
+          <path d="M56 54 C36 54, 14 66, 20 82 C25 94, 48 84, 56 62 Z" fill="url(#golden-wing)" stroke="#fff4c8" stroke-width="1.4" />
+        </g>
+        <g class="bf-wing bf-wing-right">
+          <path d="M62 48 C76 16, 110 8, 114 30 C117 46, 98 54, 72 52 Z" fill="url(#golden-wing)" stroke="#fff4c8" stroke-width="1.5" />
+          <path d="M64 54 C84 54, 106 66, 100 82 C95 94, 72 84, 64 62 Z" fill="url(#golden-wing)" stroke="#fff4c8" stroke-width="1.4" />
+        </g>
+        <ellipse cx="60" cy="54" rx="2.4" ry="13" fill="#fff4c8" />
+      </svg>
+    </div>
+
+    <div class="cover-inner">
+      <!-- Top Invitation Line -->
+      <p class="cover-eyebrow" id="cover-eyebrow">Te invito a celebrar</p>
+
+      <!-- =======================================================
+           CENTERPIECE: 2D-LOOKING-3D CELESTIAL ENVELOPE
+           ======================================================= -->
+      <div class="envelope-stage">
+        <!-- Ambient Starlight Halo behind Envelope -->
+        <div class="envelope-halo" aria-hidden="true"></div>
+
+        <!-- Interactive Envelope Container -->
+        <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Abrir carta de invitación de Mis XV Años de Briela">
+          <!-- Jeweled Royal Tiara crowning the envelope -->
+          <img src="assets/celestial-tiara.png" alt="" class="env-tiara" aria-hidden="true" />
+
+          <!-- Inner Parchment Card that slides up upon opening -->
+          <div class="env-inner-card" aria-hidden="true">
+            <div class="env-inner-border">
+              <span class="env-inner-stars">✦ ☽ ✦</span>
+              <span class="env-inner-title">Mis XV Años</span>
+              <span class="env-inner-name">BRIELA</span>
+            </div>
+          </div>
+
+          <!-- Back/Base Body of the Midnight-Blue Velvet Envelope -->
+          <div class="env-body">
+            <!-- Velvet Glitter Overlay + Animated Shimmer -->
+            <div class="env-velvet-texture"></div>
+            <div class="env-glitter-stars" aria-hidden="true">
+              <span class="eg-star s1">✦</span>
+              <span class="eg-star s2">✧</span>
+              <span class="eg-star s3">✦</span>
+              <span class="eg-star s4">·</span>
+              <span class="eg-star s5">✦</span>
+              <span class="eg-star s6">✧</span>
+              <span class="eg-star s7">✦</span>
+            </div>
+
+            <!-- 2D-to-3D Side & Bottom Pocket Folds (SVG with crisp bevels & gold seams) -->
+            <svg class="env-folds-svg" viewBox="0 0 440 300" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="fold-left-grad" x1="0%" y1="0%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#0c2059" />
+                  <stop offset="65%" stop-color="#08163f" />
+                  <stop offset="100%" stop-color="#050e2b" />
+                </linearGradient>
+                <linearGradient id="fold-right-grad" x1="100%" y1="0%" x2="0%" y2="50%">
+                  <stop offset="0%" stop-color="#0e2462" />
+                  <stop offset="65%" stop-color="#08163f" />
+                  <stop offset="100%" stop-color="#050e2b" />
+                </linearGradient>
+                <linearGradient id="fold-bottom-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#112a70" />
+                  <stop offset="35%" stop-color="#0a1c4f" />
+                  <stop offset="100%" stop-color="#050f2e" />
+                </linearGradient>
+              </defs>
+              <!-- Left triangular fold -->
+              <polygon points="0,0 220,162 0,300" fill="url(#fold-left-grad)" />
+              <!-- Right triangular fold -->
+              <polygon points="440,0 220,162 440,300" fill="url(#fold-right-grad)" />
+              <!-- Bottom overlapping fold with subtle 3D shadow -->
+              <polygon points="0,300 220,145 440,300" fill="rgba(0,0,0,0.45)" transform="translate(0,-3)" />
+              <polygon points="0,300 220,148 440,300" fill="url(#fold-bottom-grad)" />
+              <!-- Delicate gold seam lines -->
+              <polyline points="0,300 220,148 440,300" fill="none" stroke="url(#gold-foil)" stroke-width="1.3" opacity="0.65" />
+              <line x1="0" y1="0" x2="220" y2="162" stroke="rgba(247,222,149,0.22)" stroke-width="1" />
+              <line x1="440" y1="0" x2="220" y2="162" stroke="rgba(247,222,149,0.22)" stroke-width="1" />
+            </svg>
+          </div>
+
+          <!-- Hinged Top Triangular Flap (rotates open on click) -->
+          <div class="env-flap" id="env-flap">
+            <div class="env-flap-front">
+              <svg class="env-flap-svg" viewBox="0 0 440 185" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="flap-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#163585" />
+                    <stop offset="45%" stop-color="#0d225c" />
+                    <stop offset="100%" stop-color="#07153d" />
+                  </linearGradient>
+                </defs>
+                <!-- Soft 3D underside drop shadow -->
+                <polygon points="0,0 440,0 220,178" fill="url(#flap-grad)" />
+                <!-- Metallic Gold Double Edge Trim -->
+                <polyline points="2,2 220,175 438,2" fill="none" stroke="url(#gold-foil)" stroke-width="3.2" />
+                <polyline points="12,5 220,165 428,5" fill="none" stroke="url(#gold-foil)" stroke-width="0.9" opacity="0.65" />
+              </svg>
+              <!-- Embossed Gold Calligraphic Text on the Flap -->
+              <div class="env-flap-text">
+                <span class="env-mis">Mis</span>
+                <span class="env-xv-anos">XV Años</span>
+                <svg class="env-heart-flourish" viewBox="0 0 120 20" aria-hidden="true">
+                  <path d="M10 10 Q35 2, 52 10" fill="none" stroke="url(#gold-foil)" stroke-width="1.2" />
+                  <path d="M60 15 C54 10, 52 5, 56 4 C58.5 3.5, 60 6, 60 6 C60 6, 61.5 3.5, 64 4 C68 5, 66 10, 60 15 Z" fill="none" stroke="url(#gold-foil)" stroke-width="1.3" />
+                  <path d="M68 10 Q85 2, 110 10" fill="none" stroke="url(#gold-foil)" stroke-width="1.2" />
+                </svg>
+              </div>
+            </div>
+            <div class="env-flap-back" aria-hidden="true"></div>
+          </div>
+
+          <!-- Decorative Royal-Blue Watercolor Roses & Gold Foliage on Envelope Corners -->
+          <img src="assets/celestial-rose.png" alt="" class="env-rose env-rose-tr" aria-hidden="true" />
+          <img src="assets/celestial-rose.png" alt="" class="env-rose env-rose-bl" aria-hidden="true" />
+
+          <!-- Shimmering Sapphire-and-Gold Crystal Butterflies on Envelope Corners -->
+          <svg class="env-butterfly env-bf-tl" viewBox="0 0 120 100" aria-hidden="true">
+            <g class="bf-wing bf-wing-left">
+              <path d="M58 48 C44 16, 10 8, 6 30 C3 46, 22 54, 48 52 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="2" />
+              <path d="M56 54 C36 54, 14 66, 20 82 C25 94, 48 84, 56 62 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="1.8" />
+              <circle cx="24" cy="30" r="2.3" fill="#fff8dc" />
+              <circle cx="34" cy="39" r="1.4" fill="#9ed5ff" />
+              <circle cx="30" cy="73" r="1.7" fill="#fff1b8" />
+            </g>
+            <g class="bf-wing bf-wing-right">
+              <path d="M62 48 C76 16, 110 8, 114 30 C117 46, 98 54, 72 52 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="2" />
+              <path d="M64 54 C84 54, 106 66, 100 82 C95 94, 72 84, 64 62 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="1.8" />
+              <circle cx="96" cy="30" r="2.3" fill="#fff8dc" />
+              <circle cx="86" cy="39" r="1.4" fill="#9ed5ff" />
+              <circle cx="90" cy="73" r="1.7" fill="#fff1b8" />
+            </g>
+            <ellipse cx="60" cy="54" rx="2.5" ry="13" fill="url(#gold-foil)" />
+          </svg>
+
+          <svg class="env-butterfly env-bf-br" viewBox="0 0 120 100" aria-hidden="true">
+            <g class="bf-wing bf-wing-left">
+              <path d="M58 48 C44 16, 10 8, 6 30 C3 46, 22 54, 48 52 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="2" />
+              <path d="M56 54 C36 54, 14 66, 20 82 C25 94, 48 84, 56 62 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="1.8" />
+              <circle cx="24" cy="30" r="2.3" fill="#fff8dc" />
+              <circle cx="30" cy="73" r="1.7" fill="#fff1b8" />
+            </g>
+            <g class="bf-wing bf-wing-right">
+              <path d="M62 48 C76 16, 110 8, 114 30 C117 46, 98 54, 72 52 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="2" />
+              <path d="M64 54 C84 54, 106 66, 100 82 C95 94, 72 84, 64 62 Z" fill="url(#sapphire-wing)" stroke="url(#gold-foil)" stroke-width="1.8" />
+              <circle cx="96" cy="30" r="2.3" fill="#fff8dc" />
+              <circle cx="90" cy="73" r="1.7" fill="#fff1b8" />
+            </g>
+            <ellipse cx="60" cy="54" rx="2.5" ry="13" fill="url(#gold-foil)" />
+          </svg>
+
+          <!-- ===================================================
+               3D-SHADED ROYAL-BLUE SATIN RIBBON BOW & SAPPHIRE BROOCH
+               Splits & unties smoothly on click ("los lazos se abren")
+               =================================================== -->
+          <div class="env-bow" id="env-bow" aria-hidden="true">
+            <!-- Left Ribbon Tail -->
+            <svg class="bow-part bow-tail-left" viewBox="0 0 110 120">
+              <defs>
+                <linearGradient id="satin-tail-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1942a8" />
+                  <stop offset="45%" stop-color="#0f2b75" />
+                  <stop offset="80%" stop-color="#1d4ac0" />
+                  <stop offset="100%" stop-color="#081847" />
+                </linearGradient>
+              </defs>
+              <path d="M98 10 C70 36, 38 66, 10 108 L40 94 L46 116 C68 78, 86 44, 105 18 Z" fill="url(#satin-tail-l)" stroke="url(#gold-foil)" stroke-width="1.8" />
+            </svg>
+
+            <!-- Right Ribbon Tail -->
+            <svg class="bow-part bow-tail-right" viewBox="0 0 110 120">
+              <defs>
+                <linearGradient id="satin-tail-r" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1942a8" />
+                  <stop offset="45%" stop-color="#0f2b75" />
+                  <stop offset="80%" stop-color="#1d4ac0" />
+                  <stop offset="100%" stop-color="#081847" />
+                </linearGradient>
+              </defs>
+              <path d="M12 10 C40 36, 72 66, 100 108 L70 94 L64 116 C42 78, 24 44, 5 18 Z" fill="url(#satin-tail-r)" stroke="url(#gold-foil)" stroke-width="1.8" />
+            </svg>
+
+            <!-- Left Satin Bow Loop -->
+            <svg class="bow-part bow-loop-left" viewBox="0 0 130 90">
+              <defs>
+                <linearGradient id="satin-loop-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2a5ce0" />
+                  <stop offset="42%" stop-color="#0e2a74" />
+                  <stop offset="72%" stop-color="#1d48ba" />
+                  <stop offset="100%" stop-color="#07153d" />
+                </linearGradient>
+              </defs>
+              <path d="M122 45 C92 8, 22 2, 12 36 C4 62, 34 86, 122 52 Z" fill="url(#satin-loop-l)" stroke="url(#gold-foil)" stroke-width="2" />
+              <!-- Inner satin fold shadow -->
+              <path d="M114 48 C82 32, 42 32, 28 45 C42 58, 82 58, 114 48 Z" fill="rgba(4,10,30,0.52)" />
+            </svg>
+
+            <!-- Right Satin Bow Loop -->
+            <svg class="bow-part bow-loop-right" viewBox="0 0 130 90">
+              <defs>
+                <linearGradient id="satin-loop-r" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#2a5ce0" />
+                  <stop offset="42%" stop-color="#0e2a74" />
+                  <stop offset="72%" stop-color="#1d48ba" />
+                  <stop offset="100%" stop-color="#07153d" />
+                </linearGradient>
+              </defs>
+              <path d="M8 45 C38 8, 108 2, 118 36 C126 62, 96 86, 8 52 Z" fill="url(#satin-loop-r)" stroke="url(#gold-foil)" stroke-width="2" />
+              <path d="M16 48 C48 32, 88 32, 102 45 C88 58, 48 58, 16 48 Z" fill="rgba(4,10,30,0.52)" />
+            </svg>
+
+            <!-- Center Sapphire & Diamond Brooch with Crystal Drop -->
+            <svg class="bow-part bow-brooch" viewBox="0 0 70 95">
+              <defs>
+                <radialGradient id="sapphire-gem" cx="38%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#7ac4ff" />
+                  <stop offset="35%" stop-color="#2257d6" />
+                  <stop offset="75%" stop-color="#0d2369" />
+                  <stop offset="100%" stop-color="#061036" />
+                </radialGradient>
+                <radialGradient id="crystal-drop" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="45%" stop-color="#cfe8ff" />
+                  <stop offset="100%" stop-color="#6b9ee8" />
+                </radialGradient>
+              </defs>
+              <!-- Outer Diamond Halo -->
+              <ellipse cx="35" cy="38" rx="22" ry="26" fill="none" stroke="url(#gold-foil)" stroke-width="2.5" />
+              <g fill="#ffffff" stroke="#a6ccf5" stroke-width="0.6">
+                <circle cx="35" cy="12" r="3.2" />
+                <circle cx="48" cy="16" r="2.8" />
+                <circle cx="55" cy="27" r="2.8" />
+                <circle cx="56" cy="39" r="3" />
+                <circle cx="53" cy="51" r="2.8" />
+                <circle cx="45" cy="60" r="2.8" />
+                <circle cx="35" cy="64" r="3.2" />
+                <circle cx="25" cy="60" r="2.8" />
+                <circle cx="17" cy="51" r="2.8" />
+                <circle cx="14" cy="39" r="3" />
+                <circle cx="15" cy="27" r="2.8" />
+                <circle cx="22" cy="16" r="2.8" />
+              </g>
+              <!-- Center Faceted Sapphire -->
+              <ellipse cx="35" cy="38" rx="14" ry="18" fill="url(#sapphire-gem)" stroke="url(#gold-foil)" stroke-width="1.5" />
+              <polygon points="35,23 44,38 35,53 26,38" fill="rgba(166,220,255,0.28)" />
+              <ellipse cx="31" cy="31" rx="3.5" ry="5" fill="rgba(255,255,255,0.65)" transform="rotate(-18 31 31)" />
+              <!-- Crystal Teardrop Pendant -->
+              <path d="M35 66 C39 73, 42 79, 42 84 C42 89, 39 92, 35 92 C31 92, 28 89, 28 84 C28 79, 31 73, 35 66 Z" fill="url(#crystal-drop)" stroke="url(#gold-foil)" stroke-width="1.3" />
+              <circle cx="33" cy="82" r="2" fill="#ffffff" opacity="0.9" />
+            </svg>
+          </div>
+
+          <!-- Refined "Abrir" CTA Centered Elegantly (visible without hiding the envelope) -->
+          <div class="env-open-cta" id="env-open-cta">
+            <span class="open-cta-spark">✦</span>
+            <span class="open-cta-text">Abrir</span>
+            <span class="open-cta-spark">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Delicate Celestial Flourish below Envelope (NO DATE HERE) -->
+      <div class="cover-flourish" aria-hidden="true">
+        <svg viewBox="0 0 360 44" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 22 C30 6, 56 8, 52 24 C48 34, 34 32, 38 22 C44 12, 84 22, 132 22" fill="none" stroke="url(#gold-foil)" stroke-width="1.6" stroke-linecap="round" />
+          <path d="M348 22 C330 6, 304 8, 308 24 C312 34, 326 32, 322 22 C316 12, 276 22, 228 22" fill="none" stroke="url(#gold-foil)" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Center 3 Celestial Hearts -->
+          <path d="M156 26 C151 22, 150 17, 153.5 16 C155.5 15.5, 156 18, 156 18 C156 18, 156.5 15.5, 158.5 16 C162 17, 161 22, 156 26 Z" fill="none" stroke="url(#gold-foil)" stroke-width="1.3" />
+          <path d="M180 32 C171 24, 169 15, 175 13 C178.5 12, 180 16, 180 16 C180 16, 181.5 12, 185 13 C191 15, 189 24, 180 32 Z" fill="rgba(242,213,139,0.14)" stroke="url(#gold-foil)" stroke-width="1.6" />
+          <path d="M204 26 C199 22, 198 17, 201.5 16 C203.5 15.5, 204 18, 204 18 C204 18, 204.5 15.5, 206.5 16 C210 17, 209 22, 204 26 Z" fill="none" stroke="url(#gold-foil)" stroke-width="1.3" />
+        </svg>
+      </div>
+
+      <!-- =======================================================
+           DELICATELY HAND-DRAWN CALLIGRAPHIC NAME: "BRIELA"
+           Draws gracefully on load in ~1.8 seconds
+           ======================================================= -->
+      <div class="briela-draw-wrap" aria-label="Briela">
+        <svg class="briela-signature-svg" viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Briela">
+          <!-- Soft gold glow duplicate behind -->
+          <text x="210" y="88" text-anchor="middle" class="briela-svg-glow">Briela</text>
+          <!-- Animated calligraphic stroke-draw text -->
+          <text x="210" y="88" text-anchor="middle" class="briela-svg-stroke">Briela</text>
+          <!-- Filled luminous reveal that fades in seamlessly as stroke finishes -->
+          <text x="210" y="88" text-anchor="middle" class="briela-svg-fill">Briela</text>
+          <!-- Delicate underline swash drawn right after -->
+          <path class="briela-swash" d="M88 102 C155 112, 265 112, 332 98" fill="none" stroke="url(#gold-foil)" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- =======================================================
+           ANIMATED 2D WATERCOLOR QUINCEAÑERA (NOCHE CELESTIAL)
+           Graceful beauty movement + gentle flowing hair breeze
+           ======================================================= -->
+      <div class="quince-stage" aria-label="Ilustración en acuarela de la quinceañera con vestido Noche Celestial">
+        <div class="quince-figure">
+          <!-- Base Watercolor Quinceañera -->
+          <img src="assets/quinceanera-watercolor.png" alt="Quinceañera Noche Celestial en acuarela" class="quince-img-base" />
+
+          <!-- Feathered Hair-Breeze Layer (animated 2D watercolor ripple on her flowing wavy locks) -->
+          <img src="assets/quinceanera-watercolor.png" alt="" class="quince-img-hair" aria-hidden="true" />
+
+          <!-- Subtle Flowing Gown Hem Breeze Layer -->
+          <img src="assets/quinceanera-watercolor.png" alt="" class="quince-img-gown" aria-hidden="true" />
+
+          <!-- Luminous Twinkling Starlight Sparks over her Constellation Gown & Hair Crescent -->
+          <div class="quince-sparkles" aria-hidden="true">
+            <span class="q-spark qs1">✦</span>
+            <span class="q-spark qs2">✧</span>
+            <span class="q-spark qs3">✦</span>
+            <span class="q-spark qs4">✧</span>
+            <span class="q-spark qs5">✦</span>
+            <span class="q-spark qs6">✧</span>
+            <span class="q-spark qs7">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: INSIDE THE INVITATION (7 CELESTIAL SECTIONS)
+       ========================================================= -->
+  <main id="invitation-content" class="invitation-content" aria-hidden="true">
+
+    <!-- =======================================================
+         SECTION 1: PORTADA INTERIOR — "MIS XV BRIELA"
+         ======================================================= -->
+    <section id="sec-hero" class="inv-section sec-hero">
+      <div class="sec-arch-top" aria-hidden="true">
+        <img src="assets/celestial-arch.png" alt="" class="sec-arch-img" />
+      </div>
+
+      <!-- Floating stardust confetti (Noche Celestial gold & silver) -->
+      <div class="hero-stardust" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span><span>·</span><span>✧</span><span>✦</span><span>·</span><span>✦</span>
+      </div>
+
+      <div class="sec-inner hero-inner">
+        <div class="celestial-wreath reveal-scale">
+          <!-- Jeweled Tiara crowning the wreath -->
+          <img src="assets/celestial-tiara.png" alt="" class="wreath-tiara" aria-hidden="true" />
+
+          <!-- Double Golden Luminous Circle -->
+          <div class="wreath-ring outer-ring"></div>
+          <div class="wreath-ring inner-ring"></div>
+
+          <!-- Star accents on wreath -->
+          <span class="wreath-star ws-l" aria-hidden="true">✦</span>
+          <span class="wreath-star ws-r" aria-hidden="true">✦</span>
+
+          <!-- Text Inside Wreath -->
+          <div class="wreath-content">
+            <p class="wreath-kicker type-target" data-type="Noche Celestial" data-speed="34"></p>
+            <h1 class="wreath-title">
+              <span class="wreath-mis type-target" data-type="MIS XV" data-speed="48"></span>
+              <span class="wreath-briela type-target" data-type="BRIELA" data-speed="52"></span>
+            </h1>
+            <!-- Bottom Filigree Ornament -->
+            <svg class="wreath-filigree" viewBox="0 0 180 34" aria-hidden="true">
+              <path d="M8 17 H64 M116 17 H172" stroke="#ebd082" stroke-width="1.3" opacity="0.85" />
+              <path d="M64 17 C72 6, 84 6, 90 17 C96 28, 108 28, 116 17" fill="none" stroke="url(#gold-foil)" stroke-width="1.6" />
+              <path d="M64 17 C72 28, 84 28, 90 17 C96 6, 108 6, 116 17" fill="none" stroke="url(#gold-foil)" stroke-width="1.6" />
+              <circle cx="90" cy="17" r="3" fill="#fff4c8" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="scroll-hint reveal-fade">
+          <span class="scroll-hint-text">Desliza para descubrir la invitación</span>
+          <div class="scroll-chevron">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 2: DEDICATORIA (FRASE DE LA QUINCEAÑERA)
+         ======================================================= -->
+    <section id="sec-quote" class="inv-section sec-quote">
+      <!-- Varying Section Decoration: Constellation Lines & Crescent Moon -->
+      <svg class="constellation-deco const-left reveal-fade" viewBox="0 0 140 220" aria-hidden="true">
+        <polyline points="20,25 65,68 42,128 96,172 58,205" fill="none" stroke="rgba(242,213,139,0.3)" stroke-width="1" stroke-dasharray="3 4" />
+        <circle cx="20" cy="25" r="2.8" fill="#ffe9a6" />
+        <circle cx="65" cy="68" r="2.2" fill="#cfe5ff" />
+        <circle cx="42" cy="128" r="3.2" fill="#ffe9a6" />
+        <circle cx="96" cy="172" r="2" fill="#cfe5ff" />
+        <circle cx="58" cy="205" r="2.5" fill="#ffe9a6" />
+      </svg>
+      <svg class="constellation-deco const-right reveal-fade" viewBox="0 0 140 220" aria-hidden="true">
+        <polyline points="118,22 72,76 104,132 54,186" fill="none" stroke="rgba(242,213,139,0.3)" stroke-width="1" stroke-dasharray="3 4" />
+        <circle cx="118" cy="22" r="2.6" fill="#ffe9a6" />
+        <circle cx="72" cy="76" r="3" fill="#cfe5ff" />
+        <circle cx="104" cy="132" r="2.4" fill="#ffe9a6" />
+        <circle cx="54" cy="186" r="2.8" fill="#ffe9a6" />
+      </svg>
+
+      <div class="sec-inner">
+        <div class="celestial-card quote-card reveal-up">
+          <!-- Crescent Moon Crest -->
+          <div class="crest-moon" aria-hidden="true">
+            <svg viewBox="0 0 80 50">
+              <path d="M44 8 A17 17 0 1 0 44 42 A13 13 0 1 1 44 8 Z" fill="url(#gold-foil)" />
+              <circle cx="54" cy="16" r="2" fill="#fff4c8" />
+              <circle cx="60" cy="26" r="1.3" fill="#cfe5ff" />
+              <circle cx="20" cy="22" r="1.4" fill="#ffe9a6" />
+            </svg>
+          </div>
+
+          <span class="quote-mark quote-open" aria-hidden="true">“</span>
+
+          <blockquote
+            class="quote-text type-target"
+            data-speed="15"
+            data-type="Hay momentos en la vida que marcan el comienzo de una nueva historia. Hoy, al cumplir quince años, dejo atrás los días de mi niñez para abrir las puertas a una etapa llena de nuevos sueños, ilusiones, experiencias y responsabilidades. Con el corazón lleno de emoción, quiero hacer de este día un recuerdo inolvidable junto a las personas que forman parte de mi historia."
+          ></blockquote>
+
+          <span class="quote-mark quote-close" aria-hidden="true">”</span>
+
+          <!-- Watercolor Rose Corner Accent -->
+          <img src="assets/celestial-rose.png" alt="" class="card-corner-rose rose-br" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 3: FOTO DE LA QUINCEAÑERA + NOMBRE BRIELA
+         (La mariposa viajera reposa aquí encima de la foto)
+         ======================================================= -->
+    <section id="sec-portrait" class="inv-section sec-portrait">
+      <div class="sec-inner portrait-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <p class="sec-subtitle type-target" data-type="Nuestra Quinceañera" data-speed="45"></p>
+
+        <!-- Briela's Portrait Frame + Butterfly Resting Perch -->
+        <div class="portrait-stage reveal-scale">
+          <div class="portrait-aura" aria-hidden="true"></div>
+
+          <!-- Exact anchor where the flying butterfly comes to rest above Briela -->
+          <div id="butterfly-perch" class="butterfly-perch" aria-hidden="true"></div>
+
+          <div class="portrait-frame-wrap">
+            <img
+              src="assets/briela-portrait.png"
+              alt="Briela — Quinceañera"
+              class="briela-portrait-img"
+            />
+            <!-- Subtle twinkling stardust sparks around the portrait -->
+            <span class="p-spark ps1" aria-hidden="true">✦</span>
+            <span class="p-spark ps2" aria-hidden="true">✧</span>
+            <span class="p-spark ps3" aria-hidden="true">✦</span>
+            <span class="p-spark ps4" aria-hidden="true">✧</span>
+          </div>
+        </div>
+
+        <h2 class="portrait-name type-target" data-type="BRIELA" data-speed="85"></h2>
+        <p class="portrait-caption type-target" data-type="Brillando bajo el cielo de sus XV Años" data-speed="35"></p>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 4: CALENDARIO ENERO 2027 (02 DE ENERO) + CUENTA REGRESIVA
+         ======================================================= -->
+    <section id="sec-date" class="inv-section sec-date">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>☽</i><span></span>
+        </div>
+
+        <p class="sec-subtitle type-target" data-type="Reserva esta fecha especial" data-speed="40"></p>
+        <h2 class="sec-title type-target" data-type="Sábado, 02 de Enero de 2027" data-speed="42"></h2>
+
+        <!-- JANUARY 2027 CALENDAR CARD -->
+        <div class="celestial-card calendar-card reveal-up">
+          <img src="assets/celestial-rose.png" alt="" class="card-corner-rose rose-tl" aria-hidden="true" />
+
+          <div class="cal-header">
+            <span class="cal-star">✦</span>
+            <div class="cal-month-wrap">
+              <span class="cal-month">ENERO</span>
+              <span class="cal-year">2027</span>
+            </div>
+            <span class="cal-star">✦</span>
+          </div>
+
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span class="wk-highlight">S</span><span>D</span>
+          </div>
+
+          <!-- January 2027 starts on Friday (Jan 1 = Viernes, Jan 2 = Sábado) -->
+          <div class="cal-days" role="grid" aria-label="Calendario de Enero 2027">
+            <span class="cal-empty"></span>
+            <span class="cal-empty"></span>
+            <span class="cal-empty"></span>
+            <span class="cal-empty"></span>
+            <span class="cal-day">1</span>
+            <span class="cal-day cal-day-special" aria-label="02 de Enero de 2027, día de Mis XV Años">
+              <svg class="cal-crown-mini" viewBox="0 0 28 18" aria-hidden="true">
+                <path d="M3 15 L1 5 L8 10 L14 2 L20 10 L27 5 L25 15 Z" fill="url(#gold-foil)" />
+              </svg>
+              <strong>02</strong>
+              <span class="cal-pulse-ring" aria-hidden="true"></span>
+            </span>
+            <span class="cal-day">3</span>
+
+            <span class="cal-day">4</span>
+            <span class="cal-day">5</span>
+            <span class="cal-day">6</span>
+            <span class="cal-day">7</span>
+            <span class="cal-day">8</span>
+            <span class="cal-day">9</span>
+            <span class="cal-day">10</span>
+
+            <span class="cal-day">11</span>
+            <span class="cal-day">12</span>
+            <span class="cal-day">13</span>
+            <span class="cal-day">14</span>
+            <span class="cal-day">15</span>
+            <span class="cal-day">16</span>
+            <span class="cal-day">17</span>
+
+            <span class="cal-day">18</span>
+            <span class="cal-day">19</span>
+            <span class="cal-day">20</span>
+            <span class="cal-day">21</span>
+            <span class="cal-day">22</span>
+            <span class="cal-day">23</span>
+            <span class="cal-day">24</span>
+
+            <span class="cal-day">25</span>
+            <span class="cal-day">26</span>
+            <span class="cal-day">27</span>
+            <span class="cal-day">28</span>
+            <span class="cal-day">29</span>
+            <span class="cal-day">30</span>
+            <span class="cal-day">31</span>
+          </div>
+
+          <p class="cal-footnote">✦ El gran día: Sábado 02 de Enero de 2027 ✦</p>
+        </div>
+
+        <!-- CUENTA REGRESIVA (Countdown) -->
+        <div class="countdown-block reveal-up">
+          <h3 class="countdown-heading type-target" data-type="Cuenta Regresiva" data-speed="45"></h3>
+          <p class="countdown-sub type-target" data-type="Falta muy poco para brillar juntos" data-speed="35"></p>
+
+          <!-- Official TickCounter Embed provided by the user -->
+          <div class="tickcounter-shell" id="tickcounter-shell">
+            <a
+              data-type="countdown"
+              data-id="12775860"
+              class="tickcounter"
+              style="display:block; left:0; width:100%; height:0; position:relative; padding-bottom:25%; margin:0 auto;"
+              title="CUENTA REGRESIVA"
+              href="https://www.tickcounter.com/countdown/12775860/cuenta-regresiva"
+              target="_blank"
+              rel="noopener noreferrer"
+            >CUENTA REGRESIVA</a>
+          </div>
+
+          <!-- Elegant Live Noche Celestial Countdown (auto-shown cleanly if TickCounter is unavailable offline) -->
+          <div class="celestial-countdown is-hidden" id="celestial-countdown" aria-live="polite">
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-label">Días</span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-label">Horas</span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-mins">00</span>
+              <span class="cd-label">Minutos</span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-num" id="cd-secs">00</span>
+              <span class="cd-label">Segundos</span>
+            </div>
+          </div>
+
+          <a
+            class="tickcounter-direct-link"
+            href="https://www.tickcounter.com/countdown/12775860/cuenta-regresiva"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ✦ Ver contador oficial en TickCounter ✦
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 5: HORA DEL EVENTO — "HORA: 7:00 PM"
+         ======================================================= -->
+    <section id="sec-time" class="inv-section sec-time">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="celestial-card time-card reveal-up">
+          <!-- Ornate Celestial Astrolabe Clock SVG -->
+          <div class="celestial-clock-wrap" aria-hidden="true">
+            <svg class="celestial-clock-svg" viewBox="0 0 140 140">
+              <circle cx="70" cy="70" r="60" fill="rgba(7,17,45,0.65)" stroke="url(#gold-foil)" stroke-width="2" />
+              <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(242,213,139,0.35)" stroke-width="1" stroke-dasharray="3 4" />
+              <!-- 12 Star Hour Markers -->
+              <g fill="#ffe9a6">
+                <circle cx="70" cy="18" r="2.4" />
+                <circle cx="96" cy="25" r="1.6" />
+                <circle cx="115" cy="44" r="1.6" />
+                <circle cx="122" cy="70" r="2.4" />
+                <circle cx="115" cy="96" r="1.6" />
+                <circle cx="96" cy="115" r="1.6" />
+                <circle cx="70" cy="122" r="2.4" />
+                <circle cx="44" cy="115" r="1.6" />
+                <circle cx="25" cy="96" r="1.6" />
+                <circle cx="18" cy="70" r="2.4" />
+                <circle cx="25" cy="44" r="1.6" />
+                <circle cx="44" cy="25" r="1.6" />
+              </g>
+              <!-- Tiny Crescent at Center -->
+              <path d="M72 44 A10 10 0 1 0 72 64 A8 8 0 1 1 72 44 Z" fill="rgba(242,213,139,0.22)" />
+              <!-- Clock Hands pointing to 7:00 -->
+              <line x1="70" y1="70" x2="70" y2="28" stroke="#f5dd95" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="70" y1="70" x2="50" y2="95" stroke="#e5be63" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="70" cy="70" r="4.5" fill="#fff4c8" stroke="#c99a3e" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <p class="sec-subtitle type-target" data-type="Recepción & Celebración" data-speed="40"></p>
+          <h2 class="time-headline type-target" data-type="HORA: 7:00 PM" data-speed="65"></h2>
+          <p class="time-note type-target" data-type="Las puertas de esta noche mágica se abren a las 7:00 de la noche. ¡Tu puntualidad hará aún más especial cada momento!" data-speed="26"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 6: UBICACIÓN — GOOGLE MAPS
+         ======================================================= -->
+    <section id="sec-location" class="inv-section sec-location">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="celestial-card location-card reveal-up">
+          <img src="assets/celestial-rose.png" alt="" class="card-corner-rose rose-tr" aria-hidden="true" />
+
+          <!-- Celestial Map Pin Crest -->
+          <div class="loc-pin-crest" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path d="M32 6 C19 6, 10 15.5, 10 27.5 C10 43.5, 32 58, 32 58 C32 58, 54 43.5, 54 27.5 C54 15.5, 45 6, 32 6 Z" fill="rgba(242,213,139,0.12)" stroke="url(#gold-foil)" stroke-width="2.2" />
+              <circle cx="32" cy="27" r="7.5" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+              <circle cx="32" cy="27" r="2.8" fill="#fff4c8" />
+            </svg>
+          </div>
+
+          <p class="sec-subtitle type-target" data-type="Cómo llegar" data-speed="42"></p>
+          <h2 class="sec-title type-target" data-type="Ubicación del Evento" data-speed="45"></h2>
+          <p class="loc-desc type-target" data-type="Te compartimos la ubicación exacta en Google Maps para que llegues con total facilidad a celebrar esta noche inolvidable." data-speed="24"></p>
+          <p class="loc-address type-target" data-type="DIRECCIÓN: Jr. Laureles Mz 14 Lt 14 (a media cuadra de la plaza Próceres de la Independencia)." data-speed="22"></p>
+
+          <!-- Interactive Embedded Google Map Preview -->
+          <div class="map-frame-wrap">
+            <iframe
+              title="Ubicación de la celebración de XV Años de Briela"
+              src="https://maps.google.com/maps?q=-8.408671,-74.5646539&z=17&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <!-- Direct Google Maps Route Button (Exact User URL) -->
+          <a
+            class="celestial-btn"
+            href="https://www.google.com/maps/dir/-8.4086161,-74.5646749/-8.408671,-74.5646539/data=!4m8!4m7!1m1!1e1!1m1!1e1!2m1!11b1!3e0?utm_source=mstt_0&g_ep=CAESBzI2LjQ5LjAYACCRQSpZLDk0MjA3Mzk0LDEwMDg0ODEwMiwxMDA4MjUwMjUsMTAwODA0OTc2LDEwMDgyNzk3NSwxMDA4MzgzNTksMTIxODE2NDYxLDEwMDg0NTkzOCwxMDA4NDc0NDVCAlBF&skid=1f3366b2-3f3b-45c8-ac6c-8f074f44eec7"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Abrir Ubicación en Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 6B: CONFIRMAR ASISTENCIA (GOOGLE FORMS)
+         ======================================================= -->
+    <section id="sec-rsvp" class="inv-section sec-rsvp">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="celestial-card rsvp-card reveal-up">
+          <div class="crest-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="24" fill="rgba(242,213,139,0.1)" stroke="url(#gold-foil)" stroke-width="2" />
+              <polyline points="21,33 29,41 44,24" fill="none" stroke="#f5dd95" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <p class="sec-subtitle type-target" data-type="Asistencia" data-speed="42"></p>
+          <h2 class="sec-title type-target" data-type="Confirma tu Asistencia" data-speed="42"></h2>
+          <p class="rsvp-desc type-target" data-type="Nos llenará de alegría saber que nos acompañarás en esta noche celestial. Por favor, confirma tu asistencia aquí:" data-speed="24"></p>
+
+          <a
+            class="celestial-btn"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdkM6PYN67NYPBQROh2UTdELUDBneuV8H6X62dMTFgxS3PVhw/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span>CONFIRMAR</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 7: BENDICIÓN & CÓDIGO DE VESTIMENTA
+         ======================================================= -->
+    <section id="sec-dresscode" class="inv-section sec-dresscode">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="celestial-card dresscode-card reveal-up">
+          <img src="assets/celestial-rose.png" alt="" class="card-corner-rose rose-tl" aria-hidden="true" />
+
+          <p
+            class="blessing-text type-target"
+            data-speed="16"
+            data-type="Con la bendición de Dios y la dicha de mis padres, el cariño de mis padrinos y el acompañamiento de mis familiares, tengo la alegría de celebrar este momento tan especial de mi vida."
+          ></p>
+
+          <!-- Ornamental XV Emblem -->
+          <div class="xv-emblem" aria-label="XV">
+            <span class="xv-line" aria-hidden="true"></span>
+            <span class="xv-letters">XV</span>
+            <span class="xv-line" aria-hidden="true"></span>
+          </div>
+
+          <p class="dresscode-label type-target" data-type="Código de vestimenta:" data-speed="38"></p>
+          <h2 class="dresscode-value type-target" data-type="Formal." data-speed="55"></h2>
+
+          <div class="dresscode-blue-note">
+            <span class="sapphire-dot" aria-hidden="true"></span>
+            <p class="type-target" data-type="Se reserva el color azul para la quinceañera" data-speed="28"></p>
+          </div>
+
+          <!-- Watercolor Quinceañera in Royal-Blue Gown with Gentle, Soft Movement -->
+          <div class="dresscode-art-wrap" aria-label="Ilustración en acuarela de la quinceañera con vestido azul">
+            <div class="dresscode-aura" aria-hidden="true"></div>
+            <div class="dresscode-figure">
+              <img
+                src="assets/dresscode-quinceanera.png"
+                alt="Quinceañera con vestido azul en acuarela"
+                class="dresscode-quince-img"
+              />
+              <span class="dc-spark dcs1" aria-hidden="true">✦</span>
+              <span class="dc-spark dcs2" aria-hidden="true">✧</span>
+              <span class="dc-spark dcs3" aria-hidden="true">✦</span>
+              <span class="dc-spark dcs4" aria-hidden="true">✧</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 7B: ÁLBUM DE FOTOS COMPARTIDO (GOOGLE PHOTOS)
+         ======================================================= -->
+    <section id="sec-photos" class="inv-section sec-photos">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <div class="celestial-card photos-card reveal-up">
+          <img src="assets/celestial-rose.png" alt="" class="card-corner-rose rose-br" aria-hidden="true" />
+
+          <div class="crest-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <path d="M12 22 H21 L25 15 H39 L43 22 H52 C55 22, 57 24, 57 27 V48 C57 51, 55 53, 52 53 H12 C9 53, 7 51, 7 48 V27 C7 24, 9 22, 12 22 Z" fill="rgba(242,213,139,0.1)" stroke="url(#gold-foil)" stroke-width="2" stroke-linejoin="round" />
+              <circle cx="32" cy="37" r="10" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+              <circle cx="32" cy="37" r="4" fill="#ffe9a6" />
+              <circle cx="47" cy="28" r="2" fill="#ffe9a6" />
+            </svg>
+          </div>
+
+          <p class="sec-subtitle type-target" data-type="Álbum de Recuerdos" data-speed="42"></p>
+          <h2 class="sec-title type-target" data-type="SUBE TUS FOTOS AQUÍ" data-speed="45"></h2>
+          <p class="photos-desc type-target" data-type="Comparte las fotos y momentos inolvidables que captures durante la fiesta en nuestro álbum compartido:" data-speed="24"></p>
+
+          <a
+            class="celestial-btn"
+            href="https://photos.google.com/share/AF1QipNeIJAzLfWXRYfqxbgwgACwsEzG-kV2e9D3aH4-5-Ebb9faKYqgJKkGpuDTRT4gyQ?key=OGdCN0ZTU2xRYWEwSW5xaGkzQ0tQSGFYcUF1aUJR"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span>SUBE TUS FOTOS AQUÍ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SECTION 8: MESA DE REGALOS — FÍSICOS Y DIGITALES (YAPE)
+         ======================================================= -->
+    <section id="sec-gifts" class="inv-section sec-gifts">
+      <div class="sec-inner">
+        <div class="section-divider reveal-fade" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <p class="sec-subtitle type-target" data-type="Sugerencia de Obsequios" data-speed="42"></p>
+        <h2 class="sec-title type-target" data-type="Mesa de Regalos" data-speed="45"></h2>
+        <p class="gifts-intro type-target" data-type="Tu presencia en esta noche tan especial es mi mayor regalo. Sin embargo, si deseas tener un detalle conmigo, puedes elegir entre las siguientes opciones:" data-speed="24"></p>
+
+        <div class="gifts-grid">
+          <!-- Option 1: Physical Gift -->
+          <div class="celestial-card gift-option-card reveal-up">
+            <div class="gift-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="10" y="26" width="44" height="30" rx="4" fill="rgba(242,213,139,0.1)" stroke="url(#gold-foil)" stroke-width="2" />
+                <rect x="6" y="18" width="52" height="10" rx="3" fill="rgba(242,213,139,0.16)" stroke="url(#gold-foil)" stroke-width="2" />
+                <line x1="32" y1="18" x2="32" y2="56" stroke="#f2d58b" stroke-width="2.4" />
+                <path d="M32 18 C22 8, 13 10, 17 18 C20 20, 27 19, 32 18 Z" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+                <path d="M32 18 C42 8, 51 10, 47 18 C44 20, 37 19, 32 18 Z" fill="none" stroke="url(#gold-foil)" stroke-width="2" />
+              </svg>
+            </div>
+            <h3 class="gift-card-title type-target" data-type="Regalo Físico" data-speed="45"></h3>
+            <p class="gift-card-desc type-target" data-type="Puedes llevar tu obsequio el día de la celebración; contaremos con un rincón especial preparado con mucho cariño para recibirlo." data-speed="24"></p>
+          </div>
+
+          <!-- Option 2: Digital Gift — Yape -->
+          <div class="celestial-card gift-option-card gift-yape-card reveal-up">
+            <div class="gift-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <rect x="18" y="6" width="28" height="52" rx="6" fill="rgba(242,213,139,0.1)" stroke="url(#gold-foil)" stroke-width="2" />
+                <line x1="26" y1="12" x2="38" y2="12" stroke="#f2d58b" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="32" cy="51" r="2.2" fill="#ffe9a6" />
+                <!-- Star inside phone -->
+                <path d="M32 21 L34.6 28.4 L42 31 L34.6 33.6 L32 41 L29.4 33.6 L22 31 L29.4 28.4 Z" fill="url(#gold-foil)" />
+              </svg>
+            </div>
+            <h3 class="gift-card-title type-target" data-type="Regalo Digital" data-speed="45"></h3>
+            <div class="yape-badge">
+              <span class="yape-pill">YAPE</span>
+              <span class="yape-number" id="yape-number">904 064 823</span>
+            </div>
+            <p class="gift-card-desc type-target" data-type="Si prefieres un detalle digital, puedes realizarlo mediante Yape al número indicado." data-speed="25"></p>
+            <button id="btn-copy-yape" class="celestial-btn btn-outline-gold" type="button" data-copy="904064823">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-yape-label">Copiar número Yape</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elegant Celestial Footer -->
+      <footer class="inv-footer reveal-fade">
+        <div class="footer-ornament" aria-hidden="true">
+          <span>✦</span>
+          <span class="footer-moon">☽</span>
+          <span>✦</span>
+        </div>
+        <p class="footer-script">Con todo mi cariño</p>
+        <p class="footer-name">BRIELA</p>
+        <p class="footer-date">Mis XV Años · 02 de Enero de 2027 · Noche Celestial</p>
+        <button id="btn-replay-envelope" class="replay-link" type="button">✦ Volver a ver la carta cerrada ✦</button>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Toast Notification (for Copy Yape confirmation) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- TickCounter Official SDK Loader -->
+  <script>
+    (function (d, s, id) {
+      var js, pjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s);
+      js.id = id;
+      js.src = "https://www.tickcounter.com/static/js/loader.js";
+      pjs.parentNode.insertBefore(js, pjs);
+    }(document, "script", "tickcounter-sdk"));
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

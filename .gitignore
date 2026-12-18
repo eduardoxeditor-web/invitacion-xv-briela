@@ -1,0 +1,9 @@
+# Personal / raw unused photos (not used by the website)
+BRIELA FOTOS/
+assets/briela-photo.jpg
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

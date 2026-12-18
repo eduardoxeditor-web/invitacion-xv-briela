@@ -1,0 +1,2457 @@
+/* ==========================================================================
+   MIS XV AÑOS — BRIELA | TEMÁTICA NOCHE CELESTIAL
+   Luxury Editorial Stationery & Celestial Night Aesthetic
+   ========================================================================== */
+
+:root {
+  --bg-deep: #050b1c;
+  --bg-midnight: #07122b;
+  --bg-royal: #0c1f4d;
+  --bg-indigo: #132c6b;
+  --gold-light: #fff3c7;
+  --gold-champagne: #e8c775;
+  --gold-warm: #c99a3e;
+  --gold-deep: #966c1f;
+  --star-blue: #b8d8ff;
+  --text-ivory: #f5efe2;
+  --text-soft: #cfd8ec;
+  --glass-bg: rgba(9, 22, 56, 0.62);
+  --glass-border: rgba(232, 199, 117, 0.34);
+  --shadow-deep: 0 26px 65px rgba(2, 6, 18, 0.78);
+  --font-script: "Great Vibes", "Alex Brush", cursive;
+  --font-display: "Cinzel Decorative", "Cinzel", serif;
+  --font-title: "Cinzel", serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-deep);
+  color: var(--text-ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 8%, rgba(25, 62, 148, 0.34), transparent 65%),
+    radial-gradient(ellipse 75% 55% at 50% 92%, rgba(18, 44, 108, 0.35), transparent 65%),
+    linear-gradient(180deg, #050b1c 0%, #07122b 36%, #091736 72%, #050b1c 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body.cover-active {
+  overflow-x: hidden;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   AMBIENT STARFIELD & NEBULA
+   ========================================================================== */
+#starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.celestial-nebula {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(44, 98, 214, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 82% 24%, rgba(232, 199, 117, 0.08) 0%, transparent 38%),
+    radial-gradient(circle at 50% 65%, rgba(30, 74, 178, 0.12) 0%, transparent 50%);
+}
+
+/* ==========================================================================
+   FLOATING CONTROLS (Inside Invitation)
+   ========================================================================== */
+.floating-controls {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 90;
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.floating-controls.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.control-pill {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 199, 117, 0.48);
+  background: rgba(8, 20, 52, 0.78);
+  backdrop-filter: blur(10px);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 12px rgba(232, 199, 117, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.control-pill:hover {
+  transform: scale(1.08);
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 24px rgba(232, 199, 117, 0.25);
+}
+
+.control-pill svg {
+  width: 19px;
+  height: 19px;
+}
+
+#btn-audio .icon-sound-on {
+  display: none;
+}
+
+#btn-audio.playing .icon-sound-on {
+  display: block;
+}
+
+#btn-audio.playing .icon-sound-off {
+  display: none;
+}
+
+/* ==========================================================================
+   TRAVELING CELESTIAL BUTTERFLY (Scrolls across Sections 1-2, rests on Sec 3)
+   ========================================================================== */
+.scroll-butterfly {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 78px;
+  height: 66px;
+  z-index: 65;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.6s ease;
+}
+
+.scroll-butterfly.active {
+  opacity: 1;
+}
+
+.butterfly-body-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  filter: drop-shadow(0 6px 14px rgba(72, 150, 255, 0.42)) drop-shadow(0 0 10px rgba(242, 213, 139, 0.35));
+}
+
+.butterfly-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bf-wing {
+  transform-box: fill-box;
+}
+
+.bf-wing-left {
+  transform-origin: 100% 50%;
+  animation: flapLeft 0.52s ease-in-out infinite alternate;
+}
+
+.bf-wing-right {
+  transform-origin: 0% 50%;
+  animation: flapRight 0.52s ease-in-out infinite alternate;
+}
+
+/* Slow, peaceful resting wing breathe once perched on Briela's photo */
+.scroll-butterfly.resting .bf-wing-left {
+  animation: restLeft 2.4s ease-in-out infinite alternate;
+}
+
+.scroll-butterfly.resting .bf-wing-right {
+  animation: restRight 2.4s ease-in-out infinite alternate;
+}
+
+.butterfly-aura {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 241, 184, 0.32), rgba(75, 148, 255, 0.12) 55%, transparent 72%);
+  filter: blur(6px);
+  z-index: -1;
+}
+
+@keyframes flapLeft {
+  0% { transform: scaleX(1) rotate(0deg); }
+  100% { transform: scaleX(0.32) rotate(10deg); }
+}
+
+@keyframes flapRight {
+  0% { transform: scaleX(1) rotate(0deg); }
+  100% { transform: scaleX(0.32) rotate(-10deg); }
+}
+
+@keyframes restLeft {
+  0% { transform: scaleX(0.95) rotate(0deg); }
+  100% { transform: scaleX(0.72) rotate(5deg); }
+}
+
+@keyframes restRight {
+  0% { transform: scaleX(0.95) rotate(0deg); }
+  100% { transform: scaleX(0.72) rotate(-5deg); }
+}
+
+/* ==========================================================================
+   SCREEN 1: OPENING COVER (PORTADA)
+   ========================================================================== */
+.cover-screen {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-bottom: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.cover-screen.fade-out {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.cover-screen.hidden {
+  display: none;
+}
+
+/* Top Floral & Celestial Castle Arch */
+.cover-arch-wrap {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 960px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cover-arch-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.96;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 96%);
+  filter: drop-shadow(0 8px 26px rgba(4, 12, 34, 0.7));
+}
+
+.cover-top-butterfly {
+  position: absolute;
+  top: clamp(58px, 11vw, 122px);
+  right: clamp(22px, 11vw, 130px);
+  width: clamp(46px, 7vw, 76px);
+  height: auto;
+  filter: drop-shadow(0 4px 14px rgba(242, 213, 139, 0.55));
+  animation: floatButterfly 5.4s ease-in-out infinite;
+}
+
+@keyframes floatButterfly {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  50% { transform: translate(-8px, -12px) rotate(-3deg); }
+}
+
+/* Main Vertical Stack on Cover */
+.cover-inner {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(92px, 15vw, 160px) 18px 0;
+}
+
+/* "Te invito a celebrar" */
+.cover-eyebrow {
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 6.2vw, 3.35rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff9df 0%, #f1d385 52%, #c9973b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 14px rgba(242, 213, 139, 0.34)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+  margin-bottom: clamp(32px, 5vw, 48px);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: fadeDownIn 1s ease 0.2s forwards;
+}
+
+@keyframes fadeDownIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   CENTERPIECE: 2D-LOOKING-3D CELESTIAL ENVELOPE
+   ========================================================================== */
+.envelope-stage {
+  position: relative;
+  width: min(88vw, 420px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 38px;
+  perspective: 1200px;
+}
+
+.envelope-halo {
+  position: absolute;
+  inset: -26px -22px;
+  border-radius: 36px;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(45, 114, 245, 0.36) 0%, rgba(232, 199, 117, 0.16) 42%, transparent 72%);
+  filter: blur(22px);
+  z-index: 0;
+  animation: haloBreathe 4.2s ease-in-out infinite;
+}
+
+@keyframes haloBreathe {
+  0%, 100% { opacity: 0.78; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.envelope {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 440 / 300;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  animation: envelopeFloat 4.8s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  outline: none;
+}
+
+.envelope:hover,
+.envelope:focus-visible {
+  transform: translateY(-5px) scale(1.018);
+  filter: drop-shadow(0 0 18px rgba(242, 213, 139, 0.28));
+}
+
+.envelope.opening {
+  animation: none;
+  cursor: default;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Royal Sapphire & Gold Tiara crowning top edge (clear above "Mis XV Años") */
+.env-tiara {
+  position: absolute;
+  top: -29.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 45%;
+  height: auto;
+  z-index: 6;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(2, 6, 20, 0.8)) drop-shadow(0 0 12px rgba(242, 213, 139, 0.38));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.envelope.opening .env-tiara {
+  transform: translateX(-50%) translateY(-18px) scale(0.95);
+  opacity: 0.45;
+}
+
+/* Inner Celestial Card peeking out on open */
+.env-inner-card {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  bottom: 10%;
+  z-index: 2;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #10265e 0%, #081538 55%, #0d2154 100%);
+  border: 1.5px solid rgba(242, 213, 139, 0.75);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(242, 213, 139, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  transform: translateY(0);
+  opacity: 0;
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, opacity 0.45s ease 0.5s;
+}
+
+.env-inner-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(242, 213, 139, 0.45);
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.env-inner-stars {
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  letter-spacing: 0.35em;
+}
+
+.env-inner-title {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 4.4vw, 2.05rem);
+  color: var(--gold-light);
+}
+
+.env-inner-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3.2vw, 1.4rem);
+  letter-spacing: 0.24em;
+  color: var(--gold-champagne);
+}
+
+.envelope.opening .env-inner-card {
+  opacity: 1;
+  transform: translateY(-76%) scale(1.04);
+  z-index: 5;
+}
+
+/* Main Velvet Envelope Body (2D with strong 3D lighting & cast shadows) */
+.env-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  overflow: hidden;
+  z-index: 3;
+  background: radial-gradient(ellipse at 50% 24%, #153482 0%, #0b1e54 54%, #050f30 100%);
+  border: 1.5px solid rgba(232, 199, 117, 0.65);
+  box-shadow:
+    0 24px 48px rgba(1, 5, 18, 0.9),
+    0 10px 22px rgba(4, 14, 44, 0.85),
+    0 0 32px rgba(56, 122, 255, 0.22),
+    inset 0 1px 1px rgba(255, 244, 200, 0.48),
+    inset 0 -10px 26px rgba(2, 6, 22, 0.8);
+}
+
+/* Subtle glittering velvet grain */
+.env-velvet-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    radial-gradient(rgba(255, 246, 214, 0.55) 1px, transparent 1px),
+    radial-gradient(rgba(150, 205, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%, rgba(242, 213, 139, 0.08) 65%, transparent 100%);
+  background-size: 36px 36px, 52px 52px, 100% 100%;
+  background-position: 0 0, 18px 22px, 0 0;
+  opacity: 0.52;
+}
+
+.env-glitter-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.eg-star {
+  position: absolute;
+  color: #fff6d6;
+  font-size: 11px;
+  text-shadow: 0 0 8px rgba(255, 241, 184, 0.95), 0 0 14px rgba(120, 185, 255, 0.8);
+  animation: starTwinkle 2.6s ease-in-out infinite;
+}
+
+.eg-star.s1 { top: 14%; left: 26%; font-size: 10px; animation-delay: 0s; }
+.eg-star.s2 { top: 19%; right: 24%; font-size: 13px; animation-delay: 0.6s; }
+.eg-star.s3 { top: 44%; left: 16%; font-size: 9px; animation-delay: 1.1s; }
+.eg-star.s4 { top: 52%; right: 14%; font-size: 14px; animation-delay: 0.4s; }
+.eg-star.s5 { bottom: 18%; left: 32%; font-size: 10px; animation-delay: 1.5s; }
+.eg-star.s6 { bottom: 26%; right: 28%; font-size: 12px; animation-delay: 0.9s; }
+.eg-star.s7 { top: 32%; left: 50%; font-size: 8px; animation-delay: 1.9s; }
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.env-folds-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Hinged Top Flap */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 61.5%;
+  z-index: 5;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.95s cubic-bezier(0.36, 0.05, 0.24, 1) 0.42s;
+  filter: drop-shadow(0 10px 14px rgba(1, 5, 20, 0.72));
+}
+
+.envelope.opening .env-flap {
+  transform: rotateX(-176deg);
+  z-index: 2;
+}
+
+.env-flap-front,
+.env-flap-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.env-flap-back {
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, #0b1c4c 0%, #14327e 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 97%);
+  border-top: 2px solid rgba(242, 213, 139, 0.55);
+}
+
+.env-flap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.env-flap-text {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.env-mis {
+  font-family: var(--font-script);
+  font-size: clamp(1.3rem, 4vw, 1.78rem);
+  line-height: 0.92;
+  background: linear-gradient(180deg, #fff8dc 0%, #e7c268 62%, #b58129 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+}
+
+.env-xv-anos {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 5.8vw, 2.55rem);
+  line-height: 1.02;
+  background: linear-gradient(180deg, #fffbe4 0%, #f1d07a 48%, #ba872d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.85));
+}
+
+.env-heart-flourish {
+  width: 44%;
+  height: auto;
+  margin-top: 1px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+}
+
+/* Envelope Corner Watercolor Roses */
+.env-rose {
+  position: absolute;
+  width: 30%;
+  height: auto;
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 14px rgba(1, 5, 20, 0.82));
+  transition: transform 0.7s ease, opacity 0.6s ease;
+}
+
+.env-rose-tr {
+  top: -12%;
+  right: -7%;
+  transform: rotate(10deg);
+}
+
+.env-rose-bl {
+  bottom: -10%;
+  left: -8%;
+  transform: rotate(-145deg);
+}
+
+/* Shimmering Butterflies on Envelope Corners */
+.env-butterfly {
+  position: absolute;
+  width: 22%;
+  height: auto;
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(2, 8, 28, 0.78)) drop-shadow(0 0 8px rgba(130, 198, 255, 0.45));
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+}
+
+.env-bf-tl {
+  top: -11%;
+  left: -5%;
+  transform: rotate(-18deg);
+}
+
+.env-bf-br {
+  bottom: -4%;
+  right: -4%;
+  width: 19%;
+  transform: rotate(24deg);
+}
+
+.envelope.opening .env-bf-tl {
+  transform: translate(-36px, -48px) rotate(-32deg) scale(1.1);
+  opacity: 0;
+}
+
+.envelope.opening .env-bf-br {
+  transform: translate(38px, -36px) rotate(10deg) scale(1.1);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   3D-SHADED SATIN RIBBON BOW & SAPPHIRE BROOCH (Unties smoothly on click!)
+   ========================================================================== */
+.env-bow {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58%;
+  height: 46%;
+  z-index: 9;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 16px rgba(1, 5, 20, 0.85));
+}
+
+.bow-part {
+  position: absolute;
+  overflow: visible;
+  transition:
+    transform 0.72s cubic-bezier(0.32, 0.04, 0.22, 1),
+    opacity 0.55s ease 0.16s;
+}
+
+.bow-loop-left {
+  top: 4%;
+  left: 2%;
+  width: 49%;
+  height: 66%;
+  transform-origin: 92% 50%;
+}
+
+.bow-loop-right {
+  top: 4%;
+  right: 2%;
+  width: 49%;
+  height: 66%;
+  transform-origin: 8% 50%;
+}
+
+.bow-tail-left {
+  top: 38%;
+  left: 6%;
+  width: 44%;
+  height: 82%;
+  transform-origin: 90% 10%;
+}
+
+.bow-tail-right {
+  top: 38%;
+  right: 6%;
+  width: 44%;
+  height: 82%;
+  transform-origin: 10% 10%;
+}
+
+.bow-brooch {
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26%;
+  height: 76%;
+  z-index: 3;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 10px rgba(145, 208, 255, 0.5));
+}
+
+/* Opening Animation: "los lazos se abren" */
+.envelope.opening .bow-brooch {
+  transform: translateX(-50%) scale(1.22) rotate(12deg);
+  opacity: 0;
+}
+
+.envelope.opening .bow-loop-left {
+  transform: translate(-58%, -12%) rotate(-34deg) scaleX(0.65);
+  opacity: 0;
+}
+
+.envelope.opening .bow-loop-right {
+  transform: translate(58%, -12%) rotate(34deg) scaleX(0.65);
+  opacity: 0;
+}
+
+.envelope.opening .bow-tail-left {
+  transform: translate(-64%, 22%) rotate(32deg) scale(0.85);
+  opacity: 0;
+}
+
+.envelope.opening .bow-tail-right {
+  transform: translate(64%, 22%) rotate(-32deg) scale(0.85);
+  opacity: 0;
+}
+
+/* Refined "Abrir" CTA Pill in Middle-Lower Center of Card
+   Clear & luminous without hiding the envelope art or bow */
+.env-open-cta {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(12, 31, 82, 0.86) 0%, rgba(5, 14, 42, 0.92) 100%);
+  border: 1.4px solid rgba(242, 213, 139, 0.86);
+  box-shadow:
+    0 6px 22px rgba(2, 6, 20, 0.82),
+    0 0 18px rgba(242, 213, 139, 0.32),
+    inset 0 1px 1px rgba(255, 248, 220, 0.45);
+  backdrop-filter: blur(4px);
+  animation: ctaPulse 2.6s ease-in-out infinite;
+  transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
+}
+
+.open-cta-text {
+  font-family: var(--font-title);
+  font-size: clamp(0.82rem, 2.5vw, 0.96rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding-left: 0.25em;
+  color: var(--gold-light);
+  text-shadow: 0 1px 6px rgba(242, 213, 139, 0.65);
+}
+
+.open-cta-spark {
+  font-size: 0.72rem;
+  color: var(--gold-champagne);
+}
+
+.envelope:hover .env-open-cta {
+  box-shadow:
+    0 8px 26px rgba(2, 6, 20, 0.9),
+    0 0 26px rgba(242, 213, 139, 0.62),
+    inset 0 1px 2px rgba(255, 248, 220, 0.65);
+}
+
+.envelope.opening .env-open-cta {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.82);
+}
+
+@keyframes ctaPulse {
+  0%, 100% {
+    box-shadow: 0 6px 22px rgba(2, 6, 20, 0.82), 0 0 14px rgba(242, 213, 139, 0.28);
+  }
+  50% {
+    box-shadow: 0 6px 24px rgba(2, 6, 20, 0.85), 0 0 26px rgba(242, 213, 139, 0.56);
+  }
+}
+
+/* ==========================================================================
+   FLOURISH & DELICATELY DRAWN "BRIELA" NAME
+   ========================================================================== */
+.cover-flourish {
+  width: min(76vw, 310px);
+  margin-top: clamp(22px, 4vw, 34px);
+  opacity: 0;
+  animation: fadeDownIn 0.9s ease 0.55s forwards;
+}
+
+.cover-flourish svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(232, 199, 117, 0.35));
+}
+
+.briela-draw-wrap {
+  width: min(88vw, 390px);
+  margin-top: 2px;
+  margin-bottom: -14px;
+  position: relative;
+  z-index: 4;
+}
+
+.briela-signature-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.briela-svg-glow,
+.briela-svg-stroke,
+.briela-svg-fill {
+  font-family: "Great Vibes", "Alex Brush", cursive;
+  font-size: 96px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.briela-svg-glow {
+  fill: none;
+  stroke: rgba(242, 213, 139, 0.35);
+  stroke-width: 5px;
+  filter: blur(4px);
+  opacity: 0;
+  animation: brielaFillReveal 0.8s ease 1.45s forwards;
+}
+
+.briela-svg-stroke {
+  fill: none;
+  stroke: url(#gold-foil);
+  stroke-width: 1.9px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 920;
+  stroke-dashoffset: 920;
+  animation: brielaDrawStroke 1.75s cubic-bezier(0.45, 0.05, 0.35, 1) 0.35s forwards;
+}
+
+.briela-svg-fill {
+  fill: url(#gold-foil);
+  opacity: 0;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.72));
+  animation: brielaFillReveal 0.65s ease 1.5s forwards;
+}
+
+.briela-swash {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  animation: swashDraw 0.75s ease-out 1.45s forwards;
+}
+
+@keyframes brielaDrawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes brielaFillReveal {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes swashDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ==========================================================================
+   ANIMATED 2D WATERCOLOR QUINCEAÑERA (NOCHE CELESTIAL)
+   Graceful Sway + Subtle Hair Breeze Animation (NOT 3D)
+   ========================================================================== */
+.quince-stage {
+  position: relative;
+  width: min(100vw, 560px);
+  margin-top: 2px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: quinceReveal 1.2s ease 0.85s forwards;
+}
+
+@keyframes quinceReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quince-figure {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 96%;
+  animation: quinceGracefulSway 7.2s ease-in-out infinite;
+}
+
+@keyframes quinceGracefulSway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translateY(-4px) rotate(0.55deg) scale(1.007);
+  }
+  66% {
+    transform: translateY(-2px) rotate(-0.45deg) scale(1.003);
+  }
+}
+
+.quince-img-base,
+.quince-img-hair,
+.quince-img-gown {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.quince-img-base {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 10px 28px rgba(3, 10, 32, 0.75)) drop-shadow(0 0 22px rgba(48, 106, 232, 0.22));
+}
+
+/* Soft feathered hair region overlay with watercolor breeze ripple */
+.quince-img-hair {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  filter: url(#hair-breeze-filter);
+  transform-origin: 50% 14%;
+  -webkit-mask-image: radial-gradient(ellipse 18% 23% at 44% 21%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 92%);
+  mask-image: radial-gradient(ellipse 18% 23% at 44% 21%, rgba(0, 0, 0, 1) 46%, rgba(0, 0, 0, 0) 92%);
+  animation: hairBreeze 4.8s ease-in-out infinite;
+}
+
+@keyframes hairBreeze {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg) skewX(0deg);
+  }
+  45% {
+    transform: translate(-3.5px, 1px) rotate(1.6deg) skewX(1.8deg);
+  }
+  75% {
+    transform: translate(-1.5px, -0.5px) rotate(0.7deg) skewX(0.8deg);
+  }
+}
+
+/* Subtle flowing skirt edge shimmer */
+.quince-img-gown {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0.45;
+  transform-origin: 50% 42%;
+  -webkit-mask-image: radial-gradient(ellipse 38% 30% at 48% 78%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 86%);
+  mask-image: radial-gradient(ellipse 38% 30% at 48% 78%, rgba(0, 0, 0, 1) 35%, rgba(0, 0, 0, 0) 86%);
+  animation: gownWhisper 6.4s ease-in-out infinite;
+}
+
+@keyframes gownWhisper {
+  0%, 100% { transform: scaleX(1) translateX(0); opacity: 0.3; }
+  50% { transform: scaleX(1.016) translateX(-2px); opacity: 0.58; }
+}
+
+/* Twinkling Starlight Sparks over Gown & Hair Crescent */
+.quince-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.q-spark {
+  position: absolute;
+  color: #fff6d1;
+  font-size: 11px;
+  text-shadow: 0 0 9px rgba(255, 240, 180, 0.95), 0 0 16px rgba(130, 195, 255, 0.75);
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.qs1 { top: 8%; left: 52%; font-size: 10px; animation-delay: 0.1s; }
+.qs2 { top: 18%; left: 45%; font-size: 8px; animation-delay: 0.9s; }
+.qs3 { top: 53%; left: 44%; font-size: 12px; animation-delay: 0.4s; }
+.qs4 { top: 65%; left: 39%; font-size: 10px; animation-delay: 1.3s; }
+.qs5 { top: 72%; left: 53%; font-size: 13px; animation-delay: 0.7s; }
+.qs6 { top: 82%; left: 34%; font-size: 9px; animation-delay: 1.7s; }
+.qs7 { top: 78%; left: 63%; font-size: 11px; animation-delay: 1.1s; }
+
+/* ==========================================================================
+   SCREEN 2: INSIDE THE INVITATION (7 SECTIONS)
+   ========================================================================== */
+.invitation-content {
+  display: none;
+  opacity: 0;
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  transition: opacity 0.9s ease;
+}
+
+.invitation-content.active {
+  display: block;
+}
+
+.invitation-content.visible {
+  opacity: 1;
+}
+
+.inv-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(58px, 9vw, 96px) 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.sec-inner {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 740px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Shared Celestial Section Elements */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: min(260px, 72%);
+  margin-bottom: 24px;
+}
+
+.section-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 199, 117, 0.72), transparent);
+}
+
+.section-divider i {
+  font-style: normal;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  text-shadow: 0 0 12px rgba(242, 213, 139, 0.7);
+}
+
+.sec-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 5.2vw, 2.55rem);
+  color: var(--gold-champagne);
+  margin-bottom: 6px;
+  min-height: 1.25em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 4.4vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fff9df 0%, #ebd082 65%, #c18f34 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 26px;
+  min-height: 1.3em;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.7));
+}
+
+/* Shared Glassmorphic Celestial Card */
+.celestial-card {
+  position: relative;
+  width: min(100%, 600px);
+  padding: clamp(32px, 6vw, 48px) clamp(22px, 5vw, 42px);
+  border-radius: 22px;
+  background:
+    linear-gradient(160deg, rgba(16, 37, 94, 0.68) 0%, rgba(7, 17, 46, 0.84) 100%);
+  border: 1.3px solid rgba(232, 199, 117, 0.42);
+  box-shadow:
+    var(--shadow-deep),
+    inset 0 1px 1px rgba(255, 246, 214, 0.25),
+    0 0 38px rgba(32, 82, 204, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.celestial-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 15px;
+  border: 1px solid rgba(232, 199, 117, 0.2);
+  pointer-events: none;
+}
+
+.card-corner-rose {
+  position: absolute;
+  width: clamp(82px, 18vw, 128px);
+  height: auto;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 16px rgba(2, 6, 20, 0.72));
+}
+
+.rose-br {
+  bottom: -24px;
+  right: -22px;
+  transform: rotate(-18deg);
+}
+
+.rose-tl {
+  top: -28px;
+  left: -24px;
+  transform: rotate(-155deg);
+}
+
+.rose-tr {
+  top: -26px;
+  right: -22px;
+  transform: rotate(16deg);
+}
+
+/* Typewriter Caret Styling */
+.type-target.typing::after {
+  content: "|";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--gold-light);
+  font-weight: 300;
+  animation: caretBlink 0.75s step-end infinite;
+}
+
+@keyframes caretBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scroll Reveal Utilities */
+.reveal-up,
+.reveal-scale,
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up { transform: translateY(34px); }
+.reveal-scale { transform: scale(0.92); }
+.reveal-fade { transform: translateY(14px); }
+
+.reveal-up.in-view,
+.reveal-scale.in-view,
+.reveal-fade.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ==========================================================================
+   SECTION 1: PORTADA INTERIOR ("MIS XV BRIELA")
+   ========================================================================== */
+.sec-hero {
+  min-height: 100vh;
+  padding-top: clamp(110px, 16vw, 175px);
+  padding-bottom: 56px;
+  justify-content: center;
+}
+
+.sec-arch-top {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 980px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sec-arch-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 96%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 96%);
+}
+
+.hero-stardust {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-stardust span {
+  position: absolute;
+  color: var(--gold-light);
+  opacity: 0.7;
+  animation: stardustDrift 7s ease-in-out infinite;
+}
+
+.hero-stardust span:nth-child(1) { top: 18%; left: 14%; font-size: 14px; animation-delay: 0s; }
+.hero-stardust span:nth-child(2) { top: 24%; right: 16%; font-size: 16px; animation-delay: 1s; }
+.hero-stardust span:nth-child(3) { top: 48%; left: 8%; font-size: 11px; animation-delay: 2s; }
+.hero-stardust span:nth-child(4) { top: 55%; right: 10%; font-size: 18px; animation-delay: 0.5s; }
+.hero-stardust span:nth-child(5) { top: 72%; left: 18%; font-size: 13px; animation-delay: 1.6s; }
+.hero-stardust span:nth-child(6) { top: 76%; right: 18%; font-size: 12px; animation-delay: 2.4s; }
+.hero-stardust span:nth-child(7) { top: 35%; left: 22%; font-size: 15px; animation-delay: 1.2s; }
+.hero-stardust span:nth-child(8) { top: 38%; right: 22%; font-size: 10px; animation-delay: 2.8s; }
+
+@keyframes stardustDrift {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.35; }
+  50% { transform: translateY(-16px) rotate(25deg); opacity: 0.95; }
+}
+
+.hero-inner {
+  gap: 34px;
+}
+
+.celestial-wreath {
+  position: relative;
+  width: min(84vw, 390px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(16, 40, 102, 0.72) 0%, rgba(7, 17, 46, 0.88) 68%, rgba(5, 11, 30, 0.4) 100%);
+  box-shadow:
+    0 24px 65px rgba(2, 6, 22, 0.8),
+    0 0 54px rgba(48, 106, 232, 0.28),
+    inset 0 0 36px rgba(232, 199, 117, 0.14);
+}
+
+.wreath-tiara {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52%;
+  height: auto;
+  z-index: 4;
+  filter: drop-shadow(0 8px 16px rgba(2, 6, 22, 0.85)) drop-shadow(0 0 14px rgba(242, 213, 139, 0.45));
+}
+
+.wreath-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.outer-ring {
+  inset: 0;
+  border: 2.4px solid rgba(242, 213, 139, 0.85);
+  box-shadow: 0 0 22px rgba(242, 213, 139, 0.32);
+}
+
+.inner-ring {
+  inset: 11px;
+  border: 1px solid rgba(242, 213, 139, 0.46);
+  animation: slowSpin 42s linear infinite;
+  border-style: dashed;
+}
+
+@keyframes slowSpin {
+  to { transform: rotate(360deg); }
+}
+
+.wreath-star {
+  position: absolute;
+  color: var(--gold-light);
+  font-size: 1.15rem;
+  text-shadow: 0 0 12px rgba(255, 241, 184, 0.9);
+}
+
+.ws-l { left: -9px; top: 50%; transform: translateY(-50%); }
+.ws-r { right: -9px; top: 50%; transform: translateY(-50%); }
+
+.wreath-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 20px 10px;
+}
+
+.wreath-kicker {
+  font-family: var(--font-title);
+  font-size: clamp(0.7rem, 2.2vw, 0.85rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--star-blue);
+  margin-bottom: 10px;
+  min-height: 1.2em;
+}
+
+.wreath-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.wreath-mis {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 6.2vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  line-height: 1.12;
+  background: linear-gradient(180deg, #fffbe6 0%, #f1d17e 55%, #bf8c30 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.78));
+  min-height: 1.15em;
+}
+
+.wreath-briela {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 7.6vw, 3.35rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  background: linear-gradient(180deg, #ffffff 0%, #fff1bf 48%, #d4a446 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85));
+  min-height: 1.15em;
+}
+
+.wreath-filigree {
+  width: 68%;
+  height: auto;
+  margin-top: 12px;
+}
+
+/* Scroll Hint */
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.scroll-hint-text {
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(232, 199, 117, 0.84);
+}
+
+.scroll-chevron {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scroll-chevron span {
+  width: 12px;
+  height: 12px;
+  border-right: 1.6px solid var(--gold-champagne);
+  border-bottom: 1.6px solid var(--gold-champagne);
+  transform: rotate(45deg);
+  margin: -3px;
+  animation: chevronDrop 1.7s ease-in-out infinite;
+}
+
+.scroll-chevron span:nth-child(2) {
+  animation-delay: 0.22s;
+}
+
+@keyframes chevronDrop {
+  0% { opacity: 0; transform: rotate(45deg) translate(-4px, -4px); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(45deg) translate(4px, 4px); }
+}
+
+/* ==========================================================================
+   SECTION 2: DEDICATORIA (QUOTE)
+   ========================================================================== */
+.sec-quote {
+  padding-top: 46px;
+}
+
+.constellation-deco {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(90px, 15vw, 150px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+
+.const-left { left: 2%; }
+.const-right { right: 2%; }
+
+.quote-card {
+  padding-top: 30px;
+}
+
+.crest-moon {
+  width: 74px;
+  margin: 0 auto 8px;
+  filter: drop-shadow(0 0 12px rgba(242, 213, 139, 0.55));
+}
+
+.quote-mark {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 3.4rem;
+  line-height: 0.5;
+  color: rgba(232, 199, 117, 0.52);
+}
+
+.quote-open { margin-bottom: 12px; }
+.quote-close { margin-top: 16px; }
+
+.quote-text {
+  font-family: var(--font-body);
+  font-size: clamp(1.22rem, 3.5vw, 1.5rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.78;
+  color: var(--text-ivory);
+  letter-spacing: 0.015em;
+  min-height: 11em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* ==========================================================================
+   SECTION 3: FOTO DE LA QUINCEAÑERA + NOMBRE BRIELA
+   ========================================================================== */
+.sec-portrait {
+  padding-top: 64px;
+}
+
+.portrait-inner {
+  gap: 8px;
+}
+
+.portrait-stage {
+  position: relative;
+  width: min(88vw, 395px);
+  margin: 18px auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-aura {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(66, 135, 255, 0.32) 0%, rgba(232, 199, 117, 0.18) 46%, transparent 72%);
+  filter: blur(22px);
+  animation: haloBreathe 4.8s ease-in-out infinite;
+}
+
+/* Target anchor right at the upper crown of Briela's portrait where the butterfly lands */
+.butterfly-perch {
+  position: absolute;
+  top: 6%;
+  left: 52%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 12;
+}
+
+.portrait-frame-wrap {
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.briela-portrait-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 16px 36px rgba(2, 6, 22, 0.85)) drop-shadow(0 0 18px rgba(232, 199, 117, 0.24));
+}
+
+.p-spark {
+  position: absolute;
+  color: var(--gold-light);
+  font-size: 14px;
+  text-shadow: 0 0 10px rgba(255, 241, 184, 0.95);
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.ps1 { top: 8%; right: 14%; animation-delay: 0.2s; }
+.ps2 { top: 34%; left: 3%; font-size: 11px; animation-delay: 1s; }
+.ps3 { bottom: 20%; right: 4%; animation-delay: 0.6s; }
+.ps4 { bottom: 10%; left: 16%; font-size: 12px; animation-delay: 1.5s; }
+
+.portrait-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7vw, 3.2rem);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  background: linear-gradient(180deg, #fffbe6 0%, #f0cf7b 54%, #bd892c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8));
+  min-height: 1.25em;
+  margin-top: 6px;
+}
+
+.portrait-caption {
+  font-family: var(--font-body);
+  font-size: clamp(1.12rem, 3.2vw, 1.32rem);
+  font-style: italic;
+  color: var(--star-blue);
+  letter-spacing: 0.04em;
+  min-height: 1.4em;
+}
+
+/* ==========================================================================
+   SECTION 4: CALENDARIO ENERO 2027 + CUENTA REGRESIVA
+   ========================================================================== */
+.calendar-card {
+  width: min(100%, 440px);
+  padding: clamp(26px, 5vw, 38px) clamp(18px, 4vw, 30px);
+}
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.cal-star {
+  color: var(--gold-champagne);
+  font-size: 1rem;
+}
+
+.cal-month-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.cal-month {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+}
+
+.cal-year {
+  font-family: var(--font-title);
+  font-size: clamp(1rem, 3.2vw, 1.2rem);
+  letter-spacing: 0.12em;
+  color: var(--star-blue);
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  align-items: center;
+  justify-items: center;
+}
+
+.cal-weekdays {
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(232, 199, 117, 0.25);
+}
+
+.cal-weekdays span {
+  font-family: var(--font-title);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(207, 216, 236, 0.72);
+}
+
+.cal-weekdays .wk-highlight {
+  color: var(--gold-light);
+}
+
+.cal-day {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-title);
+  font-size: 0.94rem;
+  color: var(--text-soft);
+  position: relative;
+}
+
+/* Highlighted Day: 02 de Enero 2027 */
+.cal-day-special {
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle at 35% 30%, #fff4c6 0%, #e5be63 52%, #ad7b22 100%);
+  color: #06102b;
+  font-weight: 700;
+  box-shadow: 0 0 22px rgba(242, 213, 139, 0.78), 0 4px 12px rgba(0, 0, 0, 0.65);
+  z-index: 2;
+}
+
+.cal-day-special strong {
+  font-family: var(--font-title);
+  font-size: 1.04rem;
+  font-weight: 700;
+}
+
+.cal-crown-mini {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: auto;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.75));
+}
+
+.cal-pulse-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(242, 213, 139, 0.8);
+  animation: calPulse 2.2s ease-out infinite;
+}
+
+@keyframes calPulse {
+  0% { transform: scale(0.92); opacity: 0.95; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.cal-footnote {
+  margin-top: 22px;
+  font-family: var(--font-title);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-champagne);
+}
+
+/* Countdown Block */
+.countdown-block {
+  width: min(100%, 600px);
+  margin-top: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.countdown-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4.2vw, 1.85rem);
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  min-height: 1.3em;
+}
+
+.countdown-sub {
+  font-family: var(--font-body);
+  font-size: 1.18rem;
+  font-style: italic;
+  color: var(--star-blue);
+  margin-bottom: 22px;
+  min-height: 1.4em;
+}
+
+/* TickCounter Embed Shell */
+.tickcounter-shell {
+  width: 100%;
+  max-width: 540px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.6px solid rgba(232, 199, 117, 0.65);
+  background: #ffffff;
+  box-shadow:
+    0 18px 42px rgba(2, 6, 20, 0.78),
+    0 0 28px rgba(232, 199, 117, 0.18);
+  margin-bottom: 10px;
+  padding: 8px 10px 4px;
+}
+
+.tickcounter-shell.fallback-hidden {
+  display: none;
+}
+
+.celestial-countdown.is-hidden {
+  display: none;
+}
+
+/* Matching Noche Celestial Live Countdown */
+.celestial-countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2.5vw, 18px);
+  width: 100%;
+  padding: 22px 14px;
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(15, 36, 92, 0.72), rgba(6, 15, 42, 0.88));
+  border: 1.2px solid rgba(232, 199, 117, 0.44);
+  box-shadow: 0 16px 40px rgba(2, 6, 20, 0.72), inset 0 0 22px rgba(232, 199, 117, 0.1);
+}
+
+.cd-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: clamp(56px, 16vw, 88px);
+}
+
+.cd-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 5.8vw, 2.65rem);
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fffbe4 0%, #edd080 65%, #bc8a2f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.75));
+}
+
+.cd-label {
+  font-family: var(--font-title);
+  font-size: clamp(0.62rem, 2vw, 0.74rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--star-blue);
+  margin-top: 4px;
+}
+
+.cd-sep {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  color: rgba(232, 199, 117, 0.65);
+  margin-bottom: 18px;
+}
+
+.tickcounter-direct-link {
+  margin-top: 14px;
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-champagne);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232, 199, 117, 0.4);
+  padding-bottom: 3px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.tickcounter-direct-link:hover {
+  color: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+/* ==========================================================================
+   SECTION 5: HORA — "HORA: 7:00 PM"
+   ========================================================================== */
+.time-card {
+  width: min(100%, 520px);
+}
+
+.celestial-clock-wrap {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  filter: drop-shadow(0 0 18px rgba(232, 199, 117, 0.32));
+}
+
+.celestial-clock-svg {
+  width: 100%;
+  height: 100%;
+  animation: gentleBob 5s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.time-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6.2vw, 2.7rem);
+  letter-spacing: 0.14em;
+  background: linear-gradient(180deg, #fffbe4 0%, #f1d280 55%, #bf8b2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 6px 0 16px;
+  min-height: 1.3em;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8));
+}
+
+.time-note {
+  font-family: var(--font-body);
+  font-size: clamp(1.14rem, 3.2vw, 1.32rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-soft);
+  min-height: 3.4em;
+}
+
+/* ==========================================================================
+   SECTION 6: UBICACIÓN — GOOGLE MAPS
+   ========================================================================== */
+.loc-pin-crest {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 0 14px rgba(242, 213, 139, 0.45));
+}
+
+.loc-desc {
+  font-size: clamp(1.12rem, 3.1vw, 1.28rem);
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-bottom: 14px;
+  min-height: 3.2em;
+}
+
+.loc-address {
+  font-family: var(--font-title);
+  font-size: clamp(0.84rem, 2.8vw, 0.96rem);
+  line-height: 1.65;
+  letter-spacing: 0.06em;
+  color: var(--gold-light);
+  background: rgba(14, 34, 88, 0.58);
+  border: 1px solid rgba(232, 199, 117, 0.36);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  min-height: 3.4em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+
+.map-frame-wrap {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 64%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.4px solid rgba(232, 199, 117, 0.48);
+  box-shadow: 0 14px 32px rgba(2, 6, 20, 0.72);
+  margin-bottom: 24px;
+  background: #081538;
+}
+
+.map-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  filter: saturate(0.92) contrast(1.04);
+}
+
+/* Luxury Gold Buttons */
+.celestial-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f8e19d 0%, #d4a446 58%, #ab7922 100%);
+  color: #06102b;
+  font-family: var(--font-title);
+  font-size: clamp(0.76rem, 2.3vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid #fff5cf;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(2, 6, 20, 0.72), 0 0 22px rgba(232, 199, 117, 0.34);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.celestial-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.celestial-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(2, 6, 20, 0.8), 0 0 30px rgba(242, 213, 139, 0.58);
+  filter: brightness(1.06);
+}
+
+.btn-outline-gold {
+  background: linear-gradient(180deg, rgba(16, 40, 102, 0.82), rgba(7, 18, 50, 0.92));
+  color: var(--gold-light);
+  border: 1.3px solid rgba(242, 213, 139, 0.78);
+  padding: 11px 22px;
+}
+
+.btn-outline-gold:hover {
+  background: linear-gradient(180deg, rgba(26, 62, 148, 0.88), rgba(11, 27, 74, 0.96));
+}
+
+/* ==========================================================================
+   RSVP & SHARED PHOTO ALBUM CARDS
+   ========================================================================== */
+.rsvp-card,
+.photos-card {
+  width: min(100%, 540px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.crest-icon-wrap {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 12px;
+  filter: drop-shadow(0 0 14px rgba(242, 213, 139, 0.44));
+}
+
+.rsvp-desc,
+.photos-desc {
+  font-size: clamp(1.12rem, 3.2vw, 1.3rem);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+  min-height: 3.2em;
+}
+
+/* ==========================================================================
+   SECTION 7: BENDICIÓN & CÓDIGO DE VESTIMENTA
+   ========================================================================== */
+.dresscode-card {
+  width: min(100%, 580px);
+  padding-top: clamp(48px, 11vw, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.blessing-text {
+  font-family: var(--font-body);
+  font-size: clamp(1.18rem, 3.5vw, 1.42rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--text-ivory);
+  margin-bottom: 22px;
+  min-height: 6.4em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.xv-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(240px, 78%);
+  margin: 4px auto 22px;
+}
+
+.xv-line {
+  flex: 1;
+  height: 1.2px;
+  background: linear-gradient(90deg, transparent, rgba(242, 213, 139, 0.8), transparent);
+}
+
+.xv-letters {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7vw, 2.8rem);
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  background: linear-gradient(180deg, #fffbe4 0%, #f1d17e 55%, #bf8b2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(242, 213, 139, 0.35));
+}
+
+.dresscode-label {
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 5.4vw, 2.45rem);
+  color: var(--gold-champagne);
+  margin-bottom: 4px;
+  min-height: 1.25em;
+}
+
+.dresscode-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 5.2vw, 2.2rem);
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  background: linear-gradient(180deg, #fffbe4 0%, #edd080 60%, #be8b2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+  min-height: 1.25em;
+}
+
+.dresscode-blue-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(18, 52, 138, 0.45);
+  border: 1px solid rgba(135, 197, 255, 0.45);
+  box-shadow: 0 6px 20px rgba(4, 14, 42, 0.55);
+  margin-bottom: 22px;
+  max-width: 100%;
+}
+
+.dresscode-blue-note p {
+  font-family: var(--font-body);
+  font-size: clamp(1.06rem, 3.2vw, 1.22rem);
+  font-style: italic;
+  color: #dbeaff;
+  line-height: 1.35;
+  min-height: 1.35em;
+}
+
+.sapphire-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 35% 30%, #87c5ff 0%, #2458d4 58%, #0b1f62 100%);
+  border: 1.2px solid var(--gold-light);
+  box-shadow: 0 0 10px rgba(72, 150, 255, 0.85);
+}
+
+.dresscode-art-wrap {
+  position: relative;
+  width: min(76vw, 290px);
+  margin: 4px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+}
+
+.dresscode-aura {
+  position: absolute;
+  inset: 6% -6% -4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 122, 255, 0.28) 0%, rgba(232, 199, 117, 0.12) 48%, transparent 72%);
+  filter: blur(20px);
+  animation: haloBreathe 5.2s ease-in-out infinite;
+}
+
+.dresscode-figure {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 92%;
+  animation: dresscodeSoftSway 6.6s ease-in-out infinite;
+}
+
+@keyframes dresscodeSoftSway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateY(-5px) rotate(0.9deg) scale(1.01);
+  }
+  70% {
+    transform: translateY(-2px) rotate(-0.8deg) scale(1.004);
+  }
+}
+
+.dresscode-quince-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 14px 28px rgba(2, 6, 22, 0.82)) drop-shadow(0 0 16px rgba(68, 138, 255, 0.24));
+}
+
+.dc-spark {
+  position: absolute;
+  color: var(--gold-light);
+  font-size: 12px;
+  text-shadow: 0 0 9px rgba(255, 241, 184, 0.95);
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
+.dcs1 { top: 6%; right: 26%; font-size: 10px; animation-delay: 0.2s; }
+.dcs2 { top: 46%; left: 16%; font-size: 11px; animation-delay: 1s; }
+.dcs3 { top: 68%; right: 14%; font-size: 13px; animation-delay: 0.6s; }
+.dcs4 { bottom: 14%; left: 32%; font-size: 9px; animation-delay: 1.5s; }
+
+/* ==========================================================================
+   SECTION 8: MESA DE REGALOS (FÍSICOS Y DIGITALES — YAPE)
+   ========================================================================== */
+.sec-gifts {
+  padding-bottom: 48px;
+}
+
+.gifts-intro {
+  max-width: 560px;
+  font-size: clamp(1.14rem, 3.2vw, 1.32rem);
+  font-style: italic;
+  line-height: 1.68;
+  color: var(--text-soft);
+  margin-bottom: 34px;
+  min-height: 3.4em;
+}
+
+.gifts-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.gift-option-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 34px 24px;
+}
+
+.gift-icon-wrap {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 0 14px rgba(242, 213, 139, 0.42));
+}
+
+.gift-card-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3.4vw, 1.38rem);
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  min-height: 1.35em;
+}
+
+.gift-card-desc {
+  font-size: 1.12rem;
+  line-height: 1.62;
+  color: var(--text-soft);
+  margin-bottom: 18px;
+  min-height: 4.5em;
+}
+
+.yape-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(116, 34, 132, 0.28);
+  border: 1.2px solid rgba(232, 199, 117, 0.58);
+  box-shadow: 0 4px 18px rgba(116, 34, 132, 0.25);
+}
+
+.yape-pill {
+  background: linear-gradient(135deg, #9a3bb0, #6a1c82);
+  color: #fff;
+  font-family: var(--font-title);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.yape-number {
+  font-family: var(--font-title);
+  font-size: clamp(1.08rem, 3.6vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+}
+
+/* Footer */
+.inv-footer {
+  margin-top: 72px;
+  padding: 36px 20px 28px;
+  width: min(100%, 640px);
+  border-top: 1px solid rgba(232, 199, 117, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.footer-ornament {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold-champagne);
+  margin-bottom: 8px;
+}
+
+.footer-moon {
+  font-size: 1.3rem;
+}
+
+.footer-script {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  color: var(--gold-champagne);
+}
+
+.footer-name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  color: var(--gold-light);
+}
+
+.footer-date {
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--star-blue);
+  margin-top: 4px;
+}
+
+.replay-link {
+  margin-top: 18px;
+  background: none;
+  border: none;
+  font-family: var(--font-title);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232, 199, 117, 0.78);
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.replay-link:hover {
+  color: var(--gold-light);
+  background: rgba(232, 199, 117, 0.1);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translate(-50%, 24px);
+  z-index: 120;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(9, 22, 56, 0.94);
+  border: 1.2px solid rgba(242, 213, 139, 0.78);
+  color: var(--gold-light);
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS (MOBILE-FIRST WHATSAPP INVITATION EXPERIENCE)
+   ========================================================================== */
+@media (max-width: 720px) {
+  .inv-section {
+    padding: 48px 14px;
+  }
+
+  .gifts-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gift-card-desc {
+    min-height: auto;
+  }
+
+  .constellation-deco {
+    opacity: 0.32;
+    width: 72px;
+  }
+
+  .scroll-butterfly {
+    width: 64px;
+    height: 54px;
+  }
+
+  .cal-day {
+    width: 34px;
+    height: 34px;
+    font-size: 0.88rem;
+  }
+
+  .cal-day-special {
+    width: 40px;
+    height: 40px;
+  }
+
+  .map-frame-wrap {
+    padding-bottom: 76%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cover-inner {
+    padding-top: 84px;
+  }
+
+  .envelope-stage {
+    width: 90vw;
+  }
+
+  .env-open-cta {
+    padding: 6px 18px;
+  }
+
+  .celestial-card {
+    padding: 28px 16px;
+    border-radius: 18px;
+  }
+
+  .celestial-card::before {
+    inset: 7px;
+    border-radius: 13px;
+  }
+
+  .card-corner-rose {
+    width: 66px;
+  }
+
+  .rose-br { bottom: -16px; right: -14px; }
+  .rose-tl { top: -18px; left: -14px; }
+  .rose-tr { top: -16px; right: -14px; }
+
+  .celestial-countdown {
+    gap: 4px;
+    padding: 18px 10px;
+  }
+
+  .cd-unit {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cd-sep {
+    margin-bottom: 14px;
+  }
+
+  .celestial-btn {
+    max-width: 100%;
+    padding: 12px 18px;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .yape-badge {
+    padding: 7px 14px;
+    gap: 8px;
+  }
+
+  .toast {
+    width: max-content;
+    max-width: calc(100vw - 28px);
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
